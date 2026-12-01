@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科管導論期末分工</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 組內分工頁，沿用 RD_Final 的「方格紙＋視窗外框＋像素標籤」語言
+   IDEA: 一台淺色 Windows 桌面：每張圖都是一個視窗，標題列有 — □ ×
+   PICTURE: 首屏是 COPILOT_FINAL.EXE 視窗；內文是心智圖、邏輯樹、前線圖、時間軸
+   COLOUR and TYPE: 裸粉色系：玫瑰粉 A、藕紫 B、鼠尾草綠、沙杏，奶粉白方格底；Noto Sans TC＋Silkscreen 小標
+   LAYOUT: 編號章節，卡片＋icon 方塊，兩大段落（B 先、A 後）貫穿全頁 */
+:root{color-scheme:light;
+--bg:#FCF8F7;--grid:#F4EAE7;--card:#FFFFFF;--ink:#3F3437;--mute:#8E7F82;--line:#EBDDDA;--bar:#F9F1EF;
+--blue:#CF959A;--blue-d:#A86A71;--blue-l:#F9ECEC;
+--green:#AEBF9F;--green-d:#6F8762;--green-l:#EFF3EA;
+--red:#B49BC4;--red-d:#8A70A0;--red-l:#F4EEF8;
+--yellow:#E3C08F;--yellow-d:#A8823F;--yellow-l:#FAF2E6;
+--px:"Silkscreen",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:15px/1.7 "Noto Sans TC","Segoe UI",system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+p{margin:.3em 0 .7em}.mute{color:var(--mute)}.sm{font-size:13.5px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(252,248,247,.93);backdrop-filter:blur(10px);border-bottom:2px solid var(--blue-l)}
+nav .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0}
+nav .lb{font:11px var(--px);color:var(--blue-d);width:62px;flex:none}
+nav .row a{text-decoration:none;font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:7px;background:#fff;min-height:34px;display:flex;align-items:center;gap:6px}
+nav .row a:hover,nav .row a:focus-visible{border-color:var(--blue);outline:none}
+.who{color:#fff!important;border:0!important;font-weight:700}.who.A{background:var(--blue)!important}.who.B{background:var(--red)!important}
+.ltr{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.35);font:10px var(--px)}
+/* window */
+.win{background:var(--card);border:1.5px solid #E6D2CF;border-radius:12px;box-shadow:0 6px 0 #F3E4E1;overflow:hidden;margin:14px 0}
+.win .tb{display:flex;align-items:center;gap:10px;background:var(--bar);border-bottom:1.5px solid #E6D2CF;padding:7px 14px;font:11px var(--px);color:var(--mute);letter-spacing:.5px}
+.win .tb .dots{display:flex;gap:4px}.win .tb .dots i{width:10px;height:10px;border-radius:2px}
+.win .tb .ctl{margin-left:auto;display:flex;gap:14px;font:13px "Segoe UI",sans-serif;color:var(--mute)}
+.win .bd{padding:22px 24px}
+.svgwrap{overflow-x:auto}.svgwrap>svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:"Noto Sans TC","Segoe UI",sans-serif}
+/* hero */
+.hero{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px}
+.tools{display:flex;flex-direction:column;gap:10px}
+.tools span{width:44px;height:44px;border:1.5px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--blue-d);background:#fff}
+.tools span:nth-child(2){color:var(--red-d)}.tools span:nth-child(3){color:var(--green-d)}.tools span:nth-child(4){color:var(--yellow-d)}
+.kicker{font:12px var(--px);color:var(--blue-d);letter-spacing:1px}
+.big{font:clamp(34px,6vw,58px)/1 var(--px);letter-spacing:4px;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:0 .1em}
+.big span:nth-child(4n+1){color:var(--red)}.big span:nth-child(4n+2){color:var(--green)}.big span:nth-child(4n+3){color:var(--blue)}.big span:nth-child(4n+4){color:var(--yellow)}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:4px 0 4px;text-wrap:balance}
+.sub{color:var(--blue-d);font-weight:500;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:4px 11px;border-radius:7px;background:var(--blue-l);color:var(--blue-d);white-space:nowrap}
+.chip.r{background:var(--red-l);color:var(--red-d)}.chip.g{background:var(--green-l);color:var(--green-d)}.chip.y{background:var(--yellow-l);color:var(--yellow-d)}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.tools{flex-direction:row}}
+/* section */
+section{padding:34px 0 10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.num{font:12px var(--px);color:#fff;background:var(--blue);padding:4px 9px;border-radius:5px}
+h2{font-size:clamp(21px,2.6vw,26px);margin:0;line-height:1.3}
+h3{font-size:16px;margin:0 0 4px}
+.lead{color:var(--mute);margin:4px 0 12px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:16px 18px}
+.ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;flex:none}
+.ic.b{background:var(--blue-l);color:var(--blue-d)}.ic.r{background:var(--red-l);color:var(--red-d)}.ic.g{background:var(--green-l);color:var(--green-d)}.ic.y{background:var(--yellow-l);color:var(--yellow-d)}
+.row2{display:flex;gap:12px;align-items:flex-start}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:5px;margin:4px 4px 0 0;white-space:nowrap;background:var(--bar);color:var(--mute)}
+.pA{background:var(--blue);color:#fff}.pB{background:var(--red);color:#fff}
+.step .n{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.step .n b{width:24px;height:24px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font:11px var(--px)}
+.step .n em{font:11px var(--px);color:var(--red-d);font-style:normal}
+.quote{border:1.5px dashed var(--red);background:var(--red-l);border-radius:11px;padding:16px 20px;display:flex;gap:20px;align-items:center;margin-top:14px}
+.quote .k{font:clamp(26px,4vw,38px) var(--px);color:var(--red-d);flex:none}
+@media(max-width:600px){.quote{flex-direction:column;align-items:flex-start}}
+.notes{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:13px;color:var(--mute)}
+.notes span{display:flex;gap:6px;align-items:baseline}.notes b{width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;display:inline-grid;place-items:center;font:10px var(--px);flex:none}
+/* theory tree */
+.theory{border:1.5px solid var(--blue);border-radius:12px;background:#fff;text-align:center;padding:16px}
+.theory .pill{display:inline-block;font:10.5px var(--px);background:var(--blue);color:#fff;padding:2px 9px;border-radius:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:12px;margin-top:12px;position:relative}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--red);border-radius:11px;padding:14px}
+.col.a{border-top-color:var(--blue)}.col.s{border-top-color:var(--green)}
+.col .ey{font:10.5px var(--px);color:var(--red-d)}.col.a .ey{color:var(--blue-d)}.col.s .ey{color:var(--green-d)}
+.leaf{background:var(--bar);border-radius:9px;padding:10px 12px;margin-top:9px;font-size:13.5px}
+.leaf b{display:flex;gap:6px;align-items:center;font-size:14px}
+/* timebar */
+.timebar{display:flex;height:58px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line);margin-top:14px}
+.timebar div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:12px;border-right:2px solid #fff;overflow:hidden;white-space:nowrap;text-align:center;line-height:1.3}
+.timebar .A{background:var(--blue)}.timebar .A:nth-child(odd){background:#DAA9AD}.timebar .B{background:var(--red)}.timebar .B:nth-child(odd){background:#C5B1D3}.timebar .X{background:#D8CCCB}
+.parts{display:grid;grid-template-columns:minmax(0,4.67fr) minmax(0,5.17fr) minmax(0,.17fr);gap:0;margin-top:6px;font-size:12.5px}
+.parts div{text-align:center;color:var(--mute)}
+.person{border-top:6px solid var(--blue)}.person.B{border-top-color:var(--red)}
+.person ul{padding-left:1.1em;margin:.4em 0}.person li{margin:.2em 0}
+.hand{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px 0;color:var(--mute);font-size:13.5px;text-align:center}
+.hand i{flex:1;height:0;border-top:1.5px dashed var(--line);max-width:120px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}td.n{white-space:nowrap;text-align:right}
+tr.part td{background:var(--bar);font-weight:700;font-size:13px}
+.road{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:6px;font-size:13.5px}
+.road>div{border-radius:8px;padding:8px 10px;background:var(--bar)}
+.road .h{background:transparent;font:11px var(--px);color:var(--blue-d)}.road .l{background:var(--blue-l);font-weight:700;color:var(--blue-d);display:flex;gap:6px;align-items:center}
+@media(max-width:700px){.road{grid-template-columns:minmax(0,1fr)}.road .h{display:none}}
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tl div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:13px;position:relative}
+.tl div b{display:block;font:12px var(--px);color:var(--blue-d)}.tl div.d{border-color:var(--red);background:var(--red-l)}.tl div.d b{color:var(--red-d)}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.warn{border:1.5px dashed var(--red);background:var(--red-l)}
+.bars .r{display:grid;grid-template-columns:96px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.bars .t{height:24px;background:var(--blue-l);border-radius:5px;overflow:hidden}.bars .f{height:100%;background:var(--blue);border-radius:5px}
+.bars .v{text-align:right;font-weight:700;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.filters button{font:inherit;font-size:13.5px;min-height:38px;padding:4px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.filters button:focus-visible{outline:2px solid var(--blue-d);outline-offset:2px}
+.refgrp{margin-top:18px}.refgrp>h3{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:8px}
+.ref{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.ref a{font-weight:700;text-decoration:none;color:var(--ink)}.ref a:hover{color:var(--blue-d);text-decoration:underline}
+.ref .src{color:var(--mute);font-size:12px;margin:2px 0 6px}.ref .vd{background:var(--yellow-l);color:var(--yellow-d)}
+.num-c{background:var(--bar);border-radius:10px;padding:12px 14px}.num-c b{display:block;font:clamp(22px,3vw,28px) var(--px);color:var(--blue-d);line-height:1.2}
+.num-c span{font-size:13px}.num-c em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
+.sb{padding:0 0 14px;overflow:hidden}.sb svg{display:block;width:100%;height:auto;background:var(--bar);border-bottom:1.5px solid var(--line);margin-bottom:12px}.sb .cap{padding:0 16px}.sbg{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.sbg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sbg{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:40px;padding:26px 0 40px;border-top:2px solid var(--blue-l);font-size:13px}
+footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.win .bd{padding:16px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+<div class="row"><span class="lb">GO TO</span>
+<a href="#s1">老師要求</a><a href="#s2">個案故事</a><a href="#s3">產品線心智圖</a><a href="#s4">邏輯樹</a><a href="#s5">科管地圖</a><a href="#s6">順序・分工</a><a href="#s7">投影片</a><a href="#s8">策略建議</a><a href="#s9">聽眾＋QA</a><a href="#s10">時程</a><a href="#s11">參考資料</a></div>
+<div class="row"><span class="lb">FIND ME</span>
+<a class="who B" href="#pB"><span class="ltr">B</span>Doris・Part 1 看見現象</a><a class="who A" href="#pA"><span class="ltr">A</span>小魚・Part 2 診斷與解方</a></div>
+</div></nav>
+
+<main class="wrap">
+<div class="win" style="margin-top:22px"><div class="tb"><span class="dots"><i style="background:var(--red)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--yellow)"></i></span>COPILOT_FINAL.EXE<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
+<div class="bd hero">
+<div class="tools" data-icons="layers,users,bot,map"></div>
+<div>
+<div class="kicker">TECH MANAGEMENT · TERM PROJECT · 2 PEOPLE</div>
+<div class="big"><span>C</span><span>O</span><span>P</span><span>I</span><span>L</span><span>O</span><span>T</span></div>
+<h1>3,000 萬席次之後，Microsoft 365 Copilot 卡在哪一哩？</h1>
+<p class="sub">用技術系統的「反向突出點」看台灣微軟 AI Business Solutions，提出補上最後一哩的策略</p>
+<div class="chips"><span class="chip">企業：Microsoft（台灣微軟）</span><span class="chip g">產品：Microsoft 365 Copilot</span><span class="chip y">產品線：AI Business Solutions</span><span class="chip r">12/18 報告 10'＋QA 2–3'・12/16 繳交</span></div>
+</div></div></div>
+
+<section id="s1"><div class="sh"><span class="num">01</span><h2>老師要求 → 誰負責</h2></div>
+<p class="lead">對照 Term project 投影片的每一項。</p>
+<div class="grid g4" id="reqs"></div></section>
+
+<section id="s2"><div class="sh"><span class="num">02</span><h2>個案故事：Copilot 的六個轉折</h2></div>
+<p class="lead">Part 1 由 <span class="tag pB">B</span> 用這六格分鏡把故事講清楚，投影片可以直接照格子畫；灰色小標是資料來源。</p>
+<div class="grid sbg" id="story"></div>
+<div class="quote"><div class="k">67%</div><div>台灣微軟《2026 工作趨勢指數》：影響 AI 導入成效的因素中，組織文化、主管支持與人才管理占 67%，是個人使用意願的兩倍以上。<br><b>這份報告要回答：工具已經夠好了，那卡住的最後一哩是什麼？誰來補？</b></div></div>
+</section>
+
+<section id="s3"><div class="sh"><span class="num">03</span><h2>ABS 產品線心智圖</h2></div>
+<p class="lead">投影片第 2 頁用這張。<span class="tag pB">B</span> 講「是什麼」，<span class="tag pA">A</span> 在 Part 2 回頭指出「交付層」就是解方所在。</p>
+<div class="win"><div class="tb"><span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--blue)"></i><i style="background:var(--blue)"></i></span>ABS_PRODUCT_MAP<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
+<div class="bd"><div class="svgwrap"><svg id="mind" viewBox="0 0 1000 540" role="img" aria-label="AI Business Solutions 產品線心智圖"></svg></div>
+<div class="notes"><span><b>1</b>Copilot 是 UI，agents 是做事的人，Graph／Work IQ 是公司知識，缺一層就「不準」</span><span><b>2</b>平台走多模型（OpenAI、Anthropic 等）</span><span><b>3</b>產品已齊，缺的是把它接進流程的人</span></div>
+</div></div></section>
+
+<section id="s4"><div class="sh"><span class="num">04</span><h2>報告邏輯樹：一個問題、三個子問題</h2></div>
+<p class="lead">整場報告就是這棵樹由左往右講。上半棵是 <span class="tag pB">B</span>，下半棵是 <span class="tag pA">A</span>。</p>
+<div class="win"><div class="tb"><span class="dots"><i style="background:var(--green)"></i><i style="background:var(--green)"></i><i style="background:var(--green)"></i></span>LOGIC_TREE<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
+<div class="bd"><div class="svgwrap"><svg id="tree" viewBox="0 0 1000 430" role="img" aria-label="報告邏輯樹"></svg></div></div></div>
+</section>
+
+<section id="s5"><div class="sh"><span class="num">05</span><h2>科技管理地圖：主理論在上，概念掛在下面</h2></div>
+<p class="lead">每個課堂概念都要導到一個建議；導不到的就不放，10 分鐘放不下。</p>
+<div class="theory"><span class="pill">MAIN THEORY · TECHNOLOGICAL SYSTEMS (HUGHES)</span><h3 style="margin:8px 0 2px;font-size:19px">技術系統的速度，由最慢的那一塊決定</h3><p class="mute sm" style="margin:0">模型、平台、agents 都在往前跑；落後的「反向突出點」是組織採用。其他概念掛在底下，當每段的分析工具。</p></div>
+<div class="cols" id="cols"></div>
+<div class="win"><div class="tb"><span class="dots"><i style="background:var(--red)"></i><i style="background:var(--red)"></i><i style="background:var(--red)"></i></span>REVERSE_SALIENT<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
+<div class="bd"><div class="svgwrap"><svg id="front" viewBox="0 0 1000 330" role="img" aria-label="技術系統前線圖"></svg></div>
+<div class="notes"><span><b>1</b>柱高為示意，不是量測值</span><span><b>2</b>67% 出自台灣微軟工作趨勢指數</span><span><b>3</b>投影片第 8 頁，A 主講</span></div></div></div>
+</section>
+
+<section id="s6"><div class="sh"><span class="num">06</span><h2>架構 × 上台順序 × 分工</h2></div>
+<p class="lead">兩大段、只換手一次。每人負責一個完整段落：自己的內容、圖、講稿、QA，一次講完。合計 9:50，留 10 秒緩衝。</p>
+<div class="timebar" id="timebar"></div>
+<div class="parts"><div>Part 1・Doris 看見現象 4:40</div><div>Part 2・小魚 診斷與解方 5:10</div><div></div></div>
+<div class="grid g2" style="margin-top:18px">
+<div class="card person B" id="pB"><div class="row2"><div class="ic r" data-i="trending"></div><div><span class="tag pB">B · Doris</span><h3 style="margin-top:4px">Part 1｜看見現象：它是什麼、賣得怎樣、對手是誰</h3></div></div>
+<ul class="sm">
+<li><b>講（4:40）</b>：開場調查 → Copilot 是什麼＋產品線心智圖 → 30 秒 demo → 席次成長 → 擴散鴻溝 → 競爭與平台</li>
+<li><b>做</b>：投影片 1–6、席次圖、競品比較表、demo 影片（小魚可協助錄製）</li>
+<li><b>另外</b>：12/8 前定好整份投影片模板，小魚統整時沿用</li>
+<li><b>QA 主答</b>：競品差異、定價、市場規模</li>
+<li><b>收尾句</b>：「買了不等於用了。為什麼？交給小魚。」</li></ul></div>
+<div class="card person" id="pA"><div class="row2"><div class="ic b" data-i="tree"></div><div><span class="tag pA">A · 小魚</span><h3 style="margin-top:4px">Part 2｜診斷與解方：卡在哪、怎麼補、三年怎麼走</h3></div></div>
+<ul class="sm">
+<li><b>講（5:10）</b>：S 曲線＋架構創新 → 反向突出點 → 互補資產 → R1 夥伴型 FDE → R2 產業範本 → R3 賣成果 → 藍圖＋一句話結論</li>
+<li><b>做</b>：投影片 7–13、前線圖、互補資產圖、T-Plan 藍圖</li>
+<li><b>QA 主答</b>：技術差異、FDE 可行性、為何不選 Azure</li>
+<li><b>整理</b>：12/13 前把兩個 Part 統整成一份（順序、字級、圖），12/16 繳交</li></ul></div>
+</div>
+<div class="hand"><i></i>B 講完 Part 1 → 一句過場交棒 → A 講到結束，QA 時各答自己那段<i></i></div>
+</section>
+
+<section id="s7"><div class="sh"><span class="num">07</span><h2>投影片大綱（13 頁）</h2></div>
+<p class="lead">標題一律寫成結論句。</p>
+<div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>頁</th><th>標題</th><th>圖／內容</th><th>誰</th><th>時間</th></tr></thead><tbody id="slides"></tbody></table></div>
+</section>
+
+<section id="s8"><div class="sh"><span class="num">08</span><h2>策略建議與 T-Plan 三年藍圖</h2></div>
+<p class="lead">全部在 Part 2，<span class="tag pA">A</span> 主講。建議與藍圖是組內提案。</p>
+<div class="grid g3" id="recs"></div>
+<div class="win"><div class="tb"><span class="dots"><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i></span>T-PLAN_ROADMAP<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
+<div class="bd"><div class="road" id="road"></div></div></div>
+</section>
+
+<section id="s9"><div class="sh"><span class="num">09</span><h2>聽眾也打分 ＋ QA 預備</h2></div>
+<div class="grid g4" id="aud"></div>
+<div class="card" style="margin-top:14px;padding:6px 10px"><table class="stack"><thead><tr><th>可能的問題</th><th>答題方向</th><th>誰</th></tr></thead><tbody id="qa"></tbody></table></div>
+<div class="card warn" style="margin-top:14px"><div class="row2"><div class="ic r" data-i="shield"></div><div><h3>資料紅線</h3><p class="sm" style="margin:0">只用公開資料：財報與法說、官方部落格、新聞。非公開的客戶名稱、pipeline、內部數字、未公開 roadmap 一律不放；個人經驗寫成「實務上觀察到…」，不附數字。</p></div></div></div>
+</section>
+
+<section id="s10"><div class="sh"><span class="num">10</span><h2>組內時程</h2></div>
+<p class="lead">12/18 上台，簡報提前兩天在 12/16 繳交。粉色是組內進度，紫色是課程死線。</p>
+<div class="tl" id="tl"></div>
+</section>
+
+<section id="s11"><div class="sh"><span class="num">11</span><h2>參考資料庫</h2></div>
+<p class="lead">依投影片頁碼整理，每則附一句重點。標「廠商委託」的是微軟或 Google 自己出錢做的研究，引用時要說明，避免被問倒。</p>
+<div class="win"><div class="tb"><span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--red)"></i><i style="background:var(--green)"></i></span>KEY_NUMBERS<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
+<div class="bd"><div class="grid g4" id="nums"></div></div></div>
+<div class="filters" id="filt"><button data-f="all" aria-pressed="true">全部</button><button data-f="B">Doris 用</button><button data-f="A">小魚用</button></div>
+<div id="refs"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="end">THANK YOU · TEAM COPILOT</div>
+<p class="mute" style="margin:0">完整資料見第 11 節參考資料庫。</p></div></footer>
+
+<script>
+{
+const P={layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',bot:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',map:'<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><path d="M8 2v16M16 6v16"/>',trending:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',app:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',check:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',tree:'<path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',dollar:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',slides:'<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>'};
+const I=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const SI=(n,x,y,s,c)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const $=id=>document.getElementById(id);
+const who=w=>w==='A'?'<span class="tag pA">A</span>':w==='B'?'<span class="tag pB">B</span>':'<span class="tag pA">A</span><span class="tag pB">B</span>';
+document.querySelectorAll('[data-icons]').forEach(e=>e.innerHTML=e.dataset.icons.split(',').map(n=>`<span>${I(n)}</span>`).join(''));
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I(e.dataset.i));
+const C={b:'#A86A71',bl:'#F9ECEC',bm:'#CF959A',r:'#8A70A0',rl:'#F4EEF8',rm:'#B49BC4',g:'#6F8762',gl:'#EFF3EA',gm:'#AEBF9F',y:'#A8823F',yl:'#FAF2E6',ym:'#E3C08F',ink:'#3F3437',mute:'#8E7F82',line:'#EBDDDA'};
+
+$('reqs').innerHTML=[['users','r','每組 3 人','我們 2 人一組，兩段各自完整負責','AB'],['building','b','選一家高科技企業','Microsoft，以台灣微軟的市場與交付為觀察點','B'],['app','g','選一個產品或服務','Microsoft 365 Copilot（ABS 旗艦）','B'],['bulb','y','用課堂概念分析並提出策略','Hughes 技術系統、S 曲線、架構創新、互補資產；R1–R3 與藍圖','A']]
+.map(r=>`<div class="card"><div class="row2"><div class="ic ${r[1]}">${I(r[0])}</div><div><h3>${r[2]}</h3><p class="sm mute" style="margin:0">${r[3]}</p>${who(r[4])}</div></div></div>`).join('');
+
+{
+const K='#3F3437';
+const fig=(x,y,pose,hat)=>{const sh=y-32;let a;
+const A={stand:[[x-10,y-20],[x+10,y-20]],up:[[x-12,y-50],[x+12,y-50]],type:[[x+12,y-24],[x+16,y-28]],point:[[x-10,y-20],[x+20,y-38]],think:[[x-10,y-20],[x+4,y-40]],walk:[[x-9,y-21],[x+11,y-25]]}[pose];
+const L=pose==='walk'?[[x-9,y],[x+7,y]]:[[x-7,y],[x+7,y]];
+let g=`<g stroke="${K}" stroke-width="2.2" stroke-linecap="round" fill="none"><line x1="${x}" y1="${y-38}" x2="${x}" y2="${y-16}"/>`+L.map(p=>`<line x1="${x}" y1="${y-16}" x2="${p[0]}" y2="${p[1]}"/>`).join('');
+if(pose==='think')g+=`<line x1="${x}" y1="${sh}" x2="${x-10}" y2="${y-20}"/><polyline points="${x},${sh} ${x+9},${y-28} ${x+5},${y-40}"/>`;
+else g+=A.map(p=>`<line x1="${x}" y1="${sh}" x2="${p[0]}" y2="${p[1]}"/>`).join('');
+g+=`<circle cx="${x}" cy="${y-46}" r="8" fill="#fff"/></g>`;
+if(hat)g+=`<path d="M${x-10} ${y-48} a10 9 0 0 1 20 0 z" fill="${hat}" stroke="${K}" stroke-width="1.8"/><line x1="${x-12}" y1="${y-48}" x2="${x+12}" y2="${y-48}" stroke="${K}" stroke-width="1.8"/>`;
+return g};
+const mini=(x,y)=>`<g stroke="${K}" stroke-width="1.5" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${y-20}" r="4" fill="#fff"/><line x1="${x}" y1="${y-16}" x2="${x}" y2="${y-6}"/><line x1="${x}" y1="${y-6}" x2="${x-4}" y2="${y}"/><line x1="${x}" y1="${y-6}" x2="${x+4}" y2="${y}"/><line x1="${x-5}" y1="${y-12}" x2="${x+5}" y2="${y-12}"/></g>`;
+const bub=(x,y,w,t,tx,c)=>`<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="#fff" stroke="${c||K}" stroke-width="1.6"/><path d="M${tx-5} ${y+24} L${tx} ${y+32} L${tx+5} ${y+24}" fill="#fff" stroke="${c||K}" stroke-width="1.6"/><line x1="${tx-4}" y1="${y+24}" x2="${tx+4}" y2="${y+24}" stroke="#fff" stroke-width="2.5"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle" font-size="11.5" fill="${K}">${t}</text>`;
+const bot=(x,y)=>`<g stroke="${K}" stroke-width="1.8" fill="${C.gl}"><line x1="${x+9}" y1="${y-6}" x2="${x+9}" y2="${y}"/><circle cx="${x+9}" cy="${y-7}" r="2" fill="${C.gm}"/><rect x="${x}" y="${y}" width="18" height="15" rx="4"/></g><circle cx="${x+6}" cy="${y+7}" r="1.6" fill="${K}"/><circle cx="${x+12}" cy="${y+7}" r="1.6" fill="${K}"/><g stroke="${K}" stroke-width="1.8"><line x1="${x+5}" y1="${y+15}" x2="${x+5}" y2="${y+22}"/><line x1="${x+13}" y1="${y+15}" x2="${x+13}" y2="${y+22}"/></g>`;
+const ground=`<line x1="10" y1="130" x2="230" y2="130" stroke="${C.line}" stroke-width="2"/>`;
+const spark=(x,y,s,c)=>`<path d="M${x} ${y-s} L${x+s*.3} ${y-s*.3} L${x+s} ${y} L${x+s*.3} ${y+s*.3} L${x} ${y+s} L${x-s*.3} ${y+s*.3} L${x-s} ${y} L${x-s*.3} ${y-s*.3} Z" fill="${c}"/>`;
+const chasm=(fill)=>`<path d="M10 130 H105 V150 M145 150 V130 H230" stroke="${C.line}" stroke-width="2" fill="none"/><rect x="105" y="130" width="40" height="22" fill="${fill}"/>`;
+const P=[
+ground+`<rect x="128" y="100" width="84" height="5" rx="2" fill="${C.bl}" stroke="${K}" stroke-width="1.6"/><line x1="140" y1="105" x2="140" y2="130" stroke="${K}" stroke-width="1.6"/><line x1="200" y1="105" x2="200" y2="130" stroke="${K}" stroke-width="1.6"/><path d="M146 100 L152 70 H196 L190 100 Z" fill="#fff" stroke="${K}" stroke-width="1.8"/>`+spark(173,85,9,C.bm)+fig(110,130,'type')+bub(22,22,120,'AI 進到 Office 了！',100,C.bm),
+ground+fig(60,130,'point')+bot(130,102)+bot(180,94)+`<rect x="150" y="104" width="14" height="17" fill="#fff" stroke="${K}" stroke-width="1.5"/><rect x="200" y="96" width="14" height="17" fill="#fff" stroke="${K}" stroke-width="1.5"/>`+bub(20,30,100,'幫我把報告跑完',62,C.gm)+`<text x="198" y="74" text-anchor="middle" font-size="11" fill="${C.g}">agents</text>`,
+ground+`<text x="20" y="44" font-family="Silkscreen,monospace" font-size="22" fill="${C.b}">15M</text><text x="20" y="62" font-size="11" fill="${C.ink}">付費席次，年增 160%</text>`+[0,1,2,3,4,5,6].map(i=>mini(24+i*14,130)).join('')+[0,1,2,3,4,5].map(i=>mini(132+i*16,130)).join('')+[0,1,2,3,4].map(i=>mini(140+i*16,100)).join(''),
+ground+`<rect x="40" y="96" width="34" height="34" rx="3" fill="${C.bl}" stroke="${K}" stroke-width="1.6"/><rect x="90" y="62" width="34" height="68" rx="3" fill="${C.bm}" stroke="${K}" stroke-width="1.6"/><text x="57" y="90" text-anchor="middle" font-size="10.5" fill="${K}">15M</text><text x="107" y="56" text-anchor="middle" font-size="10.5" fill="${K}">30M+</text><path d="M60 80 Q80 50 100 46" stroke="${C.rm}" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="66" y="44" font-family="Silkscreen,monospace" font-size="16" fill="${C.r}">×2</text>`+fig(180,130,'up')+spark(160,60,6,C.ym)+spark(204,52,5,C.rm),
+chasm(C.rl)+fig(78,130,'think')+bub(50,34,46,'？？',70,C.rm)+`<rect x="168" y="96" width="40" height="30" rx="4" fill="#fff" stroke="${K}" stroke-width="1.8"/>`+spark(188,111,8,C.bm)+`<text x="188" y="88" text-anchor="middle" font-size="10.5" fill="${C.b}">Copilot</text><text x="125" y="118" text-anchor="middle" font-family="Silkscreen,monospace" font-size="14" fill="${C.r}">67%</text>`,
+chasm(C.rl)+`<g stroke="${K}" stroke-width="1.6">${[0,1,2,3,4].map(i=>`<rect x="${100+i*10}" y="127" width="9" height="5" fill="${C.ym}"/>`).join('')}<line x1="98" y1="112" x2="152" y2="112"/><line x1="100" y1="112" x2="100" y2="128"/><line x1="150" y1="112" x2="150" y2="128"/></g>`+fig(70,130,'up')+fig(128,127,'walk',C.ym)+`<rect x="170" y="96" width="40" height="30" rx="4" fill="#fff" stroke="${K}" stroke-width="1.8"/>`+spark(190,111,8,C.bm)+bub(100,30,110,'我來幫你接起來',128,C.ym)+`<text x="190" y="86" text-anchor="middle" font-size="10" fill="${C.mute}">FDE ×6,000</text>`];
+const st=[['2023','企業版上市','M365 Copilot 以附加授權賣給企業，AI 進到 Office','公開資料'],['AGENTS','從助手到代理','Copilot Studio 讓企業自建 agents，第三方 agents 接入','官方部落格'],['2025/12','1,500 萬席次','FY26 Q2 付費席次 1,500 萬，年增 160%','財報'],['2026/6','3,000 萬+','FY26 Q4 突破 3,000 萬，淨增席次較前季翻倍','財報'],['67%','落地卡關','工具在對岸，組織還沒跨過去：買了不等於用了','工作趨勢指數'],['2026/7','Frontier Co.','25 億美元、6,000 人進駐客戶，幫客戶把橋搭起來','新聞']];
+$('story').innerHTML=st.map((s,i)=>`<div class="card step sb"><svg viewBox="0 0 240 160" role="img" aria-label="${s[1]}">${P[i]}</svg><div class="cap"><div class="n"><b>${i+1}</b><em>${s[0]}</em></div><h3>${s[1]}</h3><p class="sm mute" style="margin:0 0 6px">${s[2]}</p><span class="tag">${s[3]}</span></div></div>`).join('');
+}
+
+/* mind map */
+{
+const cx=500,cy=270;
+const br=[
+{x:40,y:40,w:270,c:'b',ic:'app',t:'體驗層：M365 Copilot',star:1,it:['Word · Excel · PowerPoint','Outlook · Teams · Teams Mode','Copilot Chat']},
+{x:690,y:40,w:270,c:'g',ic:'bot',t:'代理層：Agents',it:['Copilot Studio','Agent Builder · 內建 Researcher','第三方 SAP · ServiceNow']},
+{x:40,y:370,w:270,c:'y',ic:'db',t:'情境／資料層',it:['Work IQ','Microsoft Graph','權限與治理']},
+{x:690,y:370,w:270,c:'r',ic:'grid',t:'業務應用層',it:['Dynamics 365','Power Platform']},
+{x:385,y:24,w:230,c:'b',ic:'users',t:'交付層 ★ 解方所在',it:['SE／ATS · SI 夥伴','Frontier Company（FDE）'],dash:0}];
+let s='';
+br.forEach(b=>{const h=b.it.length*24+52,bx=b.x+b.w/2,by=b.y+h/2;b.h=h;
+const ex=bx<cx-50?b.x+b.w:bx>cx+50?b.x:bx,ey=bx>cx-50&&bx<cx+50?b.y+h:by;
+s+=`<path d="M${cx} ${cy} C ${(cx+ex)/2} ${cy}, ${(cx+ex)/2} ${ey}, ${ex} ${ey}" fill="none" stroke="${C[b.c+'m']}" stroke-width="3"/>`;});
+br.forEach(b=>{s+=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12" fill="#fff" stroke="${C[b.c+'m']}" stroke-width="2"/>`+
+`<rect x="${b.x+14}" y="${b.y+12}" width="30" height="30" rx="7" fill="${C[b.c+'l']}"/>`+SI(b.ic,b.x+20,b.y+18,18,C[b.c])+
+`<text x="${b.x+54}" y="${b.y+33}" font-size="15" font-weight="700" fill="${C[b.c]}">${b.t}</text>`+
+b.it.map((t,i)=>`<circle cx="${b.x+22}" cy="${b.y+60+i*24}" r="3" fill="${C[b.c+'m']}"/><text x="${b.x+32}" y="${b.y+65+i*24}" font-size="13.5" fill="${C.ink}">${t}</text>`).join('');
+if(b.star)s+=`<rect x="${b.x+b.w-82}" y="${b.y-12}" width="74" height="22" rx="6" fill="${C.b}"/><text x="${b.x+b.w-45}" y="${b.y+4}" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">本組主角</text>`;});
+s+=`<rect x="${cx-110}" y="${cy-42}" width="220" height="84" rx="14" fill="${C.bm}"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">AI Business Solutions</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="13" fill="#fff">台灣微軟 · 三大 solution area 之一</text>`;
+s+=`<rect x="380" y="458" width="240" height="60" rx="10" fill="none" stroke="${C.line}" stroke-width="2" stroke-dasharray="6 5"/><path d="M${cx} ${cy+42} V458" stroke="${C.line}" stroke-width="2" stroke-dasharray="4 4"/>`+SI('cloud',396,474,18,C.mute)+`<text x="422" y="482" font-size="13" fill="${C.mute}">其他 solution area（不展開）</text><text x="422" y="503" font-size="12.5" fill="${C.mute}">Azure · Foundry · Security</text>`;
+[[40,40,1],[690,40,2],[385,24,3]].forEach(n=>s+=`<circle cx="${n[0]}" cy="${n[1]}" r="12" fill="${C.rm}"/><text x="${n[0]}" y="${n[1]+4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${n[2]}</text>`);
+$('mind').innerHTML=s;
+}
+
+/* logic tree */
+{
+let s='';const box=(x,y,w,h,fill,stroke,lines,ic,icc)=>{let t=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;const tx=ic?x+46:x+14;if(ic)t+=`<rect x="${x+10}" y="${y+h/2-14}" width="28" height="28" rx="7" fill="#fff"/>`+SI(ic,x+15,y+h/2-9,18,icc);lines.forEach((l,i)=>t+=`<text x="${tx}" y="${y+h/2+(i-(lines.length-1)/2)*19+5}" font-size="${i?12.5:14}" font-weight="${i?400:700}" fill="${i?C.mute:C.ink}">${l}</text>`);return t};
+const link=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} C ${x1+40} ${y1}, ${x2-40} ${y2}, ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+const L2=[{y:70,c:'r',ic:'trending',t:['Q1 需求在嗎？','Part 1 · B'],lv:[['席次半年翻倍：1,500 萬 → 3,000 萬+','財報'],['大企業先買，主流市場與對手在搶入口','擴散鴻溝 · 平台競爭']]},
+{y:210,c:'b',ic:'alert',t:['Q2 卡在哪？','Part 2 · A'],lv:[['反向突出點：組織採用落後（67%）','Hughes 技術系統'],['新的是「怎麼接」，客戶缺架構知識','架構創新 · S 曲線 · 互補資產']]},
+{y:350,c:'g',ic:'target',t:['Q3 怎麼補？','Part 2 · A'],lv:[['R1 夥伴型 FDE：台灣尺寸的最後一哩','解反向突出點'],['R2 產業 agent 範本 · R3 從賣席次到賣成果','跨鴻溝 · 新 S 曲線變現']]}];
+L2.forEach(q=>{s+=link(230,210,300,q.y,C[q.c+'m']);q.lv.forEach((l,i)=>s+=link(520,q.y,590,q.y-32+i*64,C[q.c+'m']));});
+s+=box(20,165,210,90,C.bl,C.bm,['核心問題','3,000 萬席次之後，','Copilot 卡在哪？怎麼解？'].slice(0,3),null);
+L2.forEach(q=>{s+=box(300,q.y-30,220,60,C[q.c+'l'],C[q.c+'m'],q.t,q.ic,C[q.c]);q.lv.forEach((l,i)=>s+=box(590,q.y-56+i*64,390,48,'#fff',C.line,l,null));});
+$('tree').innerHTML=s;
+}
+
+$('cols').innerHTML=[
+{k:'',ey:'PART 1 · SEEING · B',t:'看見現象',lv:[['trending','擴散與鴻溝（Rogers / Moore）','早期大企業買單，主流市場（台灣中小企業）卡在不會用','→ R2'],['flag','平台與標準策略','多模型、開放第三方 agents，跟 Google、OpenAI 搶企業入口','→ R3']]},
+{k:'a',ey:'PART 2 · DIAGNOSING · A',t:'診斷',lv:[['alert','技術系統＋反向突出點','模型與平台跑在前面，組織採用落後','→ R1'],['layers','架構創新（Henderson & Clark）','元件都不新，新的是怎麼接；客戶缺架構知識','→ R2'],['spark','技術 S 曲線','聊天助手 → Copilot → Agents，新曲線剛起步','→ R3'],['link','互補資產（Teece）','M365 裝機、Graph 資料、權限治理、夥伴網路','→ R1']]},
+{k:'s',ey:'PART 2 · SOLVING · A',t:'解方',lv:[['users','R1 夥伴型 FDE 小隊','1 位 SE 帶 2–3 位 SI 夥伴工程師，90 天做一個流程',''],['grid','R2 台灣產業 agent 範本','製造、金融、零售三套，把架構知識打包',''],['dollar','R3 從賣席次到賣成果','KPI 改週活躍與 agent 執行次數，搭配用量計價','']]}]
+.map(c=>`<div class="col ${c.k}"><div class="ey">${c.ey}</div><h3>${c.t}</h3>${c.lv.map(l=>`<div class="leaf"><b>${I(l[0],16)}${l[1]}</b><span class="mute">${l[2]}</span> ${l[3]?`<span class="tag">${l[3]}</span>`:''}</div>`).join('')}</div>`).join('');
+
+/* front line */
+{
+const bars=[['多模型',212,'b'],['M365 平台',206,'b'],['Agents',188,'g'],['組織採用',72,'r'],['夥伴生態',170,'y']];let s=`<line x1="40" y1="280" x2="960" y2="280" stroke="${C.line}" stroke-width="2"/><text x="40" y="26" font-size="13" fill="${C.mute}">技術系統的推進前線（示意）</text>`;
+const xs=bars.map((b,i)=>90+i*190);
+s+=`<path d="M${xs[0]+40} ${280-bars[0][1]-14} `+bars.slice(1).map((b,i)=>`L${xs[i+1]+40} ${280-b[1]-14}`).join(' ')+`" fill="none" stroke="${C.bm}" stroke-width="2.5" stroke-dasharray="7 6"/>`;
+bars.forEach((b,i)=>{const x=xs[i];s+=`<rect x="${x}" y="${280-b[1]}" width="80" height="${b[1]}" rx="8" fill="${C[b[2]+'m']}"/><text x="${x+40}" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="${C.ink}">${b[0]}</text>`;});
+s+=`<rect x="${xs[3]-60}" y="34" width="200" height="90" rx="10" fill="${C.rl}" stroke="${C.rm}" stroke-width="2" stroke-dasharray="5 4"/><text x="${xs[3]+40}" y="60" text-anchor="middle" font-size="15" font-weight="900" fill="${C.r}">反向突出點</text><text x="${xs[3]+40}" y="84" text-anchor="middle" font-size="12.5" fill="${C.ink}">文化 · 主管 · 人才</text><text x="${xs[3]+40}" y="106" text-anchor="middle" font-size="12.5" fill="${C.ink}">占導入成效因素 67%</text><path d="M${xs[3]+40} 124 V196" stroke="${C.rm}" stroke-width="2"/>`;
+$('front').innerHTML=s;
+}
+
+const seg=[['B','開場',30],['B','產品線',50],['B','Demo',30],['B','席次',50],['B','鴻溝',50],['B','競爭',70],['A','S曲線',50],['A','反向突出',60],['A','互補資產',40],['A','R1',50],['A','R2',40],['A','R3',40],['A','結論',30],['X','',10]];
+const tot=seg.reduce((a,b)=>a+b[2],0),mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('timebar').innerHTML=seg.map(s=>`<div class="${s[0]}" style="width:${s[2]/tot*100}%" title="${s[1]} ${mm(s[2])}">${s[2]>=40?`<span>${s[1]}</span><span>${mm(s[2])}</span>`:''}</div>`).join('');
+
+const sl=[['p','Part 1｜B 看見現象（4:40）'],['1','我們先做個調查','封面＋舉手：「用過 Copilot 的請舉手」','B','0:30'],['2','ABS 是一條產品線，Copilot 是入口','產品線心智圖','B','0:50'],['3','30 秒看 Copilot 怎麼做事','預錄 agent demo','B','0:30'],['4','席次半年翻倍','席次長條圖','B','0:50'],['5','買了不等於用了','個案時間軸＋67%＋鴻溝圖','B','0:50'],['6','對手在搶同一個入口','Google、OpenAI、Anthropic 企業方案比較（公開資訊）','B','1:10'],
+['p','Part 2｜A 診斷與解方（5:10）'],['7','Agent 是一條新的 S 曲線','S 曲線＋架構創新','A','0:50'],['8','瓶頸不在模型，在組織','反向突出點前線圖','A','1:00'],['9','微軟真正的護城河','互補資產四格','A','0:40'],['10','R1：把 FDE 做成台灣的尺寸','夥伴型 FDE 小隊架構','A','0:50'],['11','R2：賣場景，不賣功能','產業 agent 範本三格','A','0:40'],['12','R3：從賣席次到賣成果','KPI 對照表','A','0:40'],['13','三年藍圖與一句話結論','T-Plan 藍圖＋回扣開場調查','A','0:30']];
+$('slides').innerHTML=sl.map(r=>r[0]==='p'?`<tr class="part"><td colspan="5">${r[1]}</td></tr>`:`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${who(r[3])}</td><td class="n">${r[4]}</td></tr>`).join('');
+
+$('recs').innerHTML=[['users','b','R1 · 夥伴型 FDE 小隊','Frontier Company 6,000 人以大型企業為主；台灣多中小企業，養不起專屬 FDE。建議 1 位微軟 SE 帶 2–3 位 SI 夥伴工程師，以「一個流程、一個 agent、90 天」打樣，做完交夥伴維運。','反向突出點 · 互補資產'],['grid','g','R2 · 台灣產業 agent 範本','先做製造、金融、零售三套（報價、對帳、客服），把架構知識打包，降低主流市場學習成本，也成為行銷案例。','架構創新 · 擴散鴻溝'],['dollar','y','R3 · 從賣席次到賣成果','對內 KPI 從「賣出幾席」改成週活躍與 agent 執行次數；對外搭配用量計價（GitHub Copilot 已轉用量計費）。','S 曲線 · 平台策略']]
+.map(r=>`<div class="card"><div class="row2"><div class="ic ${r[1]}">${I(r[0])}</div><div><h3>${r[2]}</h3><span class="tag">${r[4]}</span></div></div><p class="sm" style="margin-top:8px">${r[3]}</p></div>`).join('');
+
+const road=[['','2027 H1','2027 H2','2028'],['trending','市場','大型企業擴席','中型企業打樣','中小企業規模化'],['grid','產品／範本','製造、金融範本','零售範本、夥伴可自建','範本市集'],['users','交付','2–3 組夥伴型 FDE','夥伴認證制度','夥伴主導、微軟顧品質'],['target','指標','週活躍率','agent 執行次數','可量化的客戶成果']];
+$('road').innerHTML=road.map((r,i)=>i===0?r.map(c=>`<div class="h">${c}</div>`).join(''):`<div class="l">${I(r[0],16)}${r[1]}</div>`+r.slice(2).map(c=>`<div>${c}</div>`).join('')).join('');
+
+$('aud').innerHTML=[['users','r','開場舉手','「用過 Copilot 的請舉手」，結尾第 13 頁再回頭問一次','B'],['play','b','30 秒 demo','預錄影片，比十句說明有用；不要現場連線','B'],['help','g','縮寫配中文','FDE 第一次出現就說「進駐客戶的工程師」','AB'],['spark','y','一句話記住','「工具已經夠好，缺的是把它接進公司的人」','A']]
+.map(a=>`<div class="card"><div class="row2"><div class="ic ${a[1]}">${I(a[0])}</div><div><h3>${a[2]}</h3><p class="sm mute" style="margin:0">${a[3]}</p>${who(a[4])}</div></div></div>`).join('');
+
+$('qa').innerHTML=[['Copilot 跟 ChatGPT Enterprise、Gemini 差在哪？','差在資料與權限已在 M365 裡（互補資產），不在模型本身','B'],['3,000 萬席次占 M365 商用用戶多少？','事先查好官方最新商用席次再答，不要估','B'],['微軟已有 Frontier Company，R1 不就重複？','規模與客群不同：它攻大型企業，我們補中小企業那段','A'],['為什麼不選 Azure？','聽眾無感；Copilot 是 end user 碰得到的產品','A'],['你們會不會太站在微軟的角度？','只用公開資料，競爭頁也平衡呈現對手優勢','AB']]
+.map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${who(q[2])}</td></tr>`).join('');
+
+$('tl').innerHTML=[['12/4','題目＋13 頁大綱定案',''],['12/8','資料蒐集完、紅線檢查；Doris 定模板',''],['12/11','簡報完成（各自 Part）',''],['12/13','小魚統整完整份簡報',''],['12/14','錄 demo＋第一次計時彩排',''],['12/16','提前兩天繳交簡報','d'],['12/17','最後彩排＋QA 互問',''],['12/18','上台 10′＋QA 2–3′','d']].map(t=>`<div class="${t[2]}"><b>${t[0]}</b>${t[1]}</div>`).join('');
+
+
+
+
+const nums=[['30M+','M365 Copilot 付費席次（FY26 Q4）','財報 · p4','B'],['3.3%','付費 Copilot 占 M365 潛在用戶比例','二手估計，引用要註明 · p5','B'],['$21','Copilot Business 每人每月（SMB，1–300 席）','微軟官方 · p6 / R1','AB'],['$20–30','Claude、Gemini 企業方案每席月費區間','市場報導 · p6','B'],['67%','組織因素占台灣 AI 導入成效','台灣微軟 WTI · p8','A'],['37% vs 52%','已進生產 vs 仍在試點的企業','HCLTech · p5 / p8','AB'],['25 分鐘','英國政府 2 萬人試用，每天自評省下時間','微軟 WorkLab · p4','B'],['6,000 人','Frontier Company 進駐客戶的工程與產業專家','新聞 · p10','A']];
+$('nums').innerHTML=nums.map(n=>`<div class="num-c"><b>${n[0]}</b><span>${n[1]}</span><em>${n[2]}</em>${who(n[3])}</div>`).join('');
+const refs=[
+{t:'市場數據與財報',ic:'trending',it:[
+['Microsoft FY26 Q4 法說逐字稿','Motley Fool · 2026/8','席次突破 3,000 萬，淨增翻倍，週活躍度與 Outlook、Teams 相當','https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/','p4','B'],
+['Microsoft Q4 FY2026 分析','Futurum','席次由前季約 2,000 萬升到 3,000 萬以上；適合做成長條圖','https://futurumgroup.com/?p=93329','p4','B'],
+['FY26 Q2 關鍵數字','Neowin','1,500 萬付費席次、年增 160%，是長條圖的起點','https://www.neowin.net/news/microsoft-q2-2026-key-figures-include-copilot-windows-11-and-record-xbox-growth/','p4','B'],
+['30 Million Seats and Counting: the ROI question','Quisitive · 2026/9','席次多不代表有價值，關鍵在有沒有結構化的導入計畫','https://quisitive.com/30-million-seats-and-counting-the-copilot-roi-question-nobody-wants-to-answer/','p5','B'],
+['Microsoft Copilot for Enterprise: ROI & Adoption','TechJack Solutions','整理二手數據：付費比例約 3.3%、小公司週活躍率高於大企業','https://techjacksolutions.com/ai-tools/microsoft-copilot/microsoft-copilot-enterprise/','p5','B']]},
+{t:'定價與中小企業方案',ic:'dollar',it:[
+['Lock in pricing on M365 Copilot Business bundles','Microsoft Tech Community · 2026/3','Copilot Business 專為中小企業設計，維持每人每月 21 美元','https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/act-now-lock-in-current-pricing-on-microsoft-365-copilot/ba-p/4502628','p6 / R1','AB'],
+['Partner-led SMB M365 Copilot','Microsoft Partner Blog','把中小企業交給夥伴主導銷售，促銷延到 2026 年底；直接支持 R1','https://partner.microsoft.com/en-US/blog/article/partner-led-smb-m365-copilot','R1','A'],
+['AI Business Solutions 夥伴頁','Microsoft Partner（繁中）','Copilot in 30 試用、M365 E7 與 Agent 365 上市','https://partner.microsoft.com/zh-hk/explore/solution-areas/ai-business-solutions','p2 / R3','AB'],
+['微軟推出 Copilot Cowork','數位時代','E7 旗艦方案月費 99 美元；Cowork 與 Anthropic 合作，屬多模型策略','https://www.bnext.com.tw/article/90271/microsoft-copilot-cowork-revolutionizes-enterprise-ai-application','p2 / p7','AB']]},
+{t:'競爭對手',ic:'flag',it:[
+['Google Launches Gemini Enterprise','Stocktwits · 2026/3','Gemini Enterprise 鎖定大型企業，正面對上 Copilot 與 ChatGPT Enterprise','https://stocktwits.com/news-articles/markets/equity/google-gemini-enterprise-launched-to-compete-microsoft-copilot-openai/ch67YdnR3Kk','p6','B'],
+['ChatGPT vs Claude vs Gemini Enterprise 2026','Tech Insider','三家企業方案定價與方案結構對照；部分價格為市場報導','https://www.tech-insider.org/chatgpt-vs-claude-vs-gemini-enterprise-2026/','p6','B'],
+['Google, Anthropic gun for OpenAI','The Stack','Gemini Enterprise 四個月賣出超過 800 萬席；ChatGPT for Work 約 700 萬','https://www.thestack.technology/google-anthropic-gun-for-openai/','p6','B'],
+['Claude overtakes ChatGPT in U.S. business AI payments','Latin Post · 2026/5','Ramp AI Index：付費給 Claude 的美國企業首度多於 ChatGPT','https://www.latinpost.com/articles/167388/20260515/claude-overtakes-chatgpt-us-business-ai-payments-first-time.htm','p6','B'],
+['Copilot vs Gemini Enterprise 比較頁','Microsoft 官方','微軟自己的競品說法：Google 兩套產品不共享脈絡、只用 Gemini 模型','https://www.microsoft.com/en-us/copilot/resources/compete-copilot-vs-gemini-enterprise','p6','B','v'],
+['Google Workspace vs Microsoft 365 AI report','Google 委託 Hypothesis Group · 2026/1','Google 角度的對照研究；跟上一則並列，呈現兩邊說法','https://services.google.com/fh/files/misc/gws_v_m365_ai_report_jan2026.pdf','p6','B','v']]},
+{t:'導入落差與成效',ic:'alert',it:[
+['The Copilot Reality Check','Forrester','多數企業仍在試點，先在銷售、客服、分析等場景測試','https://www.forrester.com/blogs/the-copilot-reality-check-what-enterprise-adoption-data-reveals-about-the-ai-boom/','p5 / p8','AB'],
+['Leaders Scale Copilot Only Where Value Is','Forrester · Q1 2026','企業刻意限縮範圍，直到責任歸屬、成本與價值都清楚才擴大','https://www.forrester.com/report/leaders-scale-copilot-only-where-value-is-and-wont-do-so-without-proof/RES192474','R3','A'],
+['The ROI of AI with Enterprise Copilot','HCLTech','約 37% 已進生產、52% 仍在試點；產業型 copilot 需要懂流程','https://www.hcltech.com/blogs/roi-ai-measuring-productivity-gains-enterprise-copilot','p5 / R2','AB'],
+['What happens when you give 20,000 people Copilot','Microsoft WorkLab','英國政府 2 萬人試用三個月，平均每天自評省 25 分鐘以上','https://www.microsoft.com/en-us/worklab/ai-data-drop-what-happens-when-you-give-20000-people-copilot','p4','B','v'],
+['TEI of Microsoft Copilot Studio','Forrester（微軟委託）· 2025/9','預估 ROI 基準 106%、樂觀 216–314%；屬預測模型','https://tei.forrester.com/go/Microsoft/CopilotStudio/','R3','A','v'],
+['Why Copilot adoption is lagging: the ROI dilemma','Petri','企業猶豫的核心是 30 美元月費能否換到足夠生產力','https://petri.com/?p=774179','p5','B']]},
+{t:'Work Trend Index 與 Frontier Firm',ic:'users',it:[
+['2026 Work Trend Index Annual Report','Microsoft WorkLab','2 萬名 AI 使用者、10 國調查；重點從工具轉向營運模式','https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization','p8','A','v'],
+['Frontier Firms rebuilding the operating model','Microsoft Asia · 2026/6','領導者真正的工作是圍繞人機協作重設營運模式','https://news.microsoft.com/source/asia/2026/06/08/2026-work-trend-index-report-reveals-how-frontier-firms-are-rebuilding-the-operating-model-for-the-age-of-ai/','p8','A','v'],
+['Hong Kong’s AI adoption outpaces organizational change','Microsoft Asia','標題本身就是反向突出點：採用跑得比組織改變快','https://news.microsoft.com/source/asia/?p=107511','p8','A','v'],
+['微軟砸 25 億美元成立 Frontier Company','INSIDE','引台灣微軟工作趨勢指數：組織因素占 67%','https://www.inside.com.tw/article/41721-microsoft-frontier-company-ai-deployment','p8','A']]},
+{t:'FDE 與 Frontier Company',ic:'link',it:[
+['Microsoft spending $2.5bn on deploying AI engineers','TechRadar','6,000 名專家直接進駐客戶，建置與優化 AI','https://techradar.com/pro/microsoft-is-spending-usd2-5bn-on-deploying-ai-engineers-to-its-customers','p10','A'],
+['Microsoft announces $2.5B Frontier Company','GeekWire','不是新法人，6,000 人多數本來就是微軟員工','https://www.geekwire.com/2026/microsoft-announces-2-5b-frontier-company-to','p10','A'],
+['Frontier Company 與多模型','The New Stack','Althoff 承認早期把 Copilot 綁單一模型商是錯誤','https://thenewstack.io/?p=22828866','p7 / p10','A'],
+['Microsoft, EY spend $1B on agentic AI','CIO','微軟 FDE 與 EY 共建能力，SI 夥伴型 FDE 的前例','https://www.cio.com/article/4176393/microsoft-ey-to-spend-1-billion-on-helping-customers-buy-agentic-ai.html','R1','A'],
+['FDEs are big tech’s latest gambit','ITPro','微軟與 AWS 都押注 FDE，人才成為最搶手職位','https://www.itpro.com/software/development/forward-deployed-engineers-are-big-techs-latest-gambit-to-drive-ai-adoption','p10','A'],
+['Microsoft launches $2.5B AI deployment business','The Next Web','AWS 兩天前才推 10 億美元版本，FDE 已是全產業做法','https://thenextweb.com/news/microsoft-frontier-company-2-5-billion-ai-deployment','p10','A']]},
+{t:'台灣在地案例與生態系',ic:'building',it:[
+['DevDays Asia 2026 台北','T客邦','聯強、宏碁資訊、遠傳等台廠一起做客製 agent','https://www.techbang.com/posts/133377-microsoft-devdays-asia-2026-ai-agents-copilot','p2 / R1','AB'],
+['Copilot 用戶破 3 千萬，台廠吃紅利','三立新聞','台系供應鏈在資安與客製化切入，可當 R1 夥伴名單','https://www.setn.com/news/1910847','R1','A'],
+['看微軟如何以 Copilot 與 AI Agent 重造客服','經理人','台灣微軟主管：以 Copilot 當入口、串各種 agent 跨流程','https://www.managertoday.com.tw/articles/view/70174','p2','B'],
+['Microsoft AI Summit 台北','T客邦','中信、華碩、某金控的導入案例，可放 R2 產業範本','https://www.techbang.com/posts/128310-microsoft-ai-summit-taipei-ai-agent-copilot','R2','A'],
+['台灣微軟客戶故事','Microsoft News 繁中','信義房屋先補資料地基、momo 智能客服','https://news.microsoft.com/source/asia/tag/customers-zh-hant/?lang=zh-hant','R2','A'],
+['微軟、LINE、邁達特聚焦 MarTech AI','INSIDE','CSP 代理商協助導入 Copilot，台灣夥伴生態的例子','https://www.inside.com.tw/article/35955-MetaAge','R1','A']]},
+{t:'課堂理論原典',ic:'bulb',it:[
+['Hughes (1983) Networks of Power','Johns Hopkins University Press','技術系統與「反向突出點」的出處','','p8','A'],
+['Henderson & Clark (1990) Architectural Innovation','Administrative Science Quarterly 35(1)','元件不變、連結方式改變的創新，現有廠商最容易看漏','','p7','A'],
+['Teece (1986) Profiting from Technological Innovation','Research Policy 15(6)','互補資產決定誰拿走創新的利潤','','p9','A'],
+['Foster (1986) Innovation: The Attacker’s Advantage','Summit Books','技術 S 曲線','','p7','A'],
+['Moore (1991) Crossing the Chasm','HarperBusiness','早期採用者與主流市場之間的鴻溝','','p5','B'],
+['Phaal, Farrukh & Probert (2004) Technology Roadmapping','Technological Forecasting & Social Change 71','T-Plan 多層技術藍圖','','p13','A']]}];
+const drawRefs=f=>{$('refs').innerHTML=refs.map(g=>{const it=g.it.filter(r=>f==='all'||r[5].includes(f));if(!it.length)return'';return `<div class="refgrp"><h3><span class="ic b" style="width:30px;height:30px">${I(g.ic,16)}</span>${g.t}</h3><div class="grid g3">${it.map(r=>`<div class="ref">${r[3]?`<a href="${r[3]}" target="_blank" rel="noopener">${r[0]}</a>`:`<b>${r[0]}</b>`}<div class="src">${r[1]}</div>${r[2]}<div><span class="tag">${r[4]}</span>${who(r[5])}${r[6]?'<span class="tag vd">廠商委託／官方</span>':''}</div></div>`).join('')}</div></div>`}).join('')};
+drawRefs('all');
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRefs(b.dataset.f)});
+
+}
+</script>
+</body>
+</html>
