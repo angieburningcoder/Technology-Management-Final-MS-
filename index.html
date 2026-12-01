@@ -105,7 +105,7 @@ tr.part td{background:var(--bar);font-weight:700;font-size:13px}
 .road>div{border-radius:8px;padding:8px 10px;background:var(--bar)}
 .road .h{background:transparent;font:11px var(--px);color:var(--blue-d)}.road .l{background:var(--blue-l);font-weight:700;color:var(--blue-d);display:flex;gap:6px;align-items:center}
 @media(max-width:700px){.road{grid-template-columns:minmax(0,1fr)}.road .h{display:none}}
-.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tl div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:13px;position:relative}
 .tl div b{display:block;font:12px var(--px);color:var(--blue-d)}.tl div.d{border-color:var(--red);background:var(--red-l)}.tl div.d b{color:var(--red-d)}
 @media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -191,7 +191,7 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <ul class="sm">
 <li><b>講（4:40）</b>：開場調查 → Copilot 是什麼＋產品線心智圖 → 30 秒 demo → 席次成長 → 擴散鴻溝 → 競爭與平台</li>
 <li><b>做</b>：投影片 1–6、席次圖、競品比較表、demo 影片（小魚可協助錄製）</li>
-<li><b>另外</b>：12/8 前定好整份投影片模板，小魚統整時沿用</li>
+<li><b>另外</b>：定好整份投影片模板，小魚統整時沿用</li>
 <li><b>QA 主答</b>：競品差異、定價、市場規模</li>
 <li><b>收尾句</b>：「買了不等於用了。為什麼？交給小魚。」</li></ul></div>
 <div class="card person" id="pA"><div class="row2"><div class="ic b" data-i="tree"></div><div><span class="tag pA">A · 小魚</span><h3 style="margin-top:4px">Part 2｜診斷與解方：卡在哪、怎麼補、三年怎麼走</h3></div></div>
@@ -354,7 +354,7 @@ $('aud').innerHTML=[['users','r','開場舉手','「用過 Copilot 的請舉手�
 $('qa').innerHTML=[['Copilot 跟 ChatGPT Enterprise、Gemini 差在哪？','差在資料與權限已在 M365 裡（互補資產），不在模型本身','B'],['3,000 萬席次占 M365 商用用戶多少？','事先查好官方最新商用席次再答，不要估','B'],['微軟已有 Frontier Company，R1 不就重複？','規模與客群不同：它攻大型企業，我們補中小企業那段','A'],['為什麼不選 Azure？','聽眾無感；Copilot 是 end user 碰得到的產品','A'],['你們會不會太站在微軟的角度？','只用公開資料，競爭頁也平衡呈現對手優勢','AB']]
 .map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${who(q[2])}</td></tr>`).join('');
 
-$('tl').innerHTML=[['12/4','題目＋13 頁大綱定案',''],['12/8','資料蒐集完、紅線檢查；Doris 定模板',''],['12/11','簡報完成（各自 Part）',''],['12/13','小魚統整完整份簡報',''],['12/14','錄 demo＋第一次計時彩排',''],['12/16','提前兩天繳交簡報','d'],['12/17','最後彩排＋QA 互問',''],['12/18','上台 10′＋QA 2–3′','d']].map(t=>`<div class="${t[2]}"><b>${t[0]}</b>${t[1]}</div>`).join('');
+$('tl').innerHTML=[['12/11','簡報完成（各自 Part）',''],['12/13','小魚統整完整份簡報',''],['12/16','提前兩天繳交簡報','d'],['12/18','上台 10′＋QA 2–3′','d']].map(t=>`<div class="${t[2]}"><b>${t[0]}</b>${t[1]}</div>`).join('');
 
 
 
