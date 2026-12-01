@@ -140,6 +140,7 @@ tr.part td{background:var(--bar);font-weight:700;font-size:13px}
 .ch .figs a{font-size:12px;margin-right:6px;color:var(--ink)}
 .use{display:block;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:2px 0 12px;font-size:14px}.use .uh{font-weight:700;font-size:13px;color:var(--mute);margin-bottom:4px}.use .ur{display:flex;gap:10px;align-items:baseline;padding:3px 0}.use .ur .tag{flex:none;margin:0;text-decoration:none;width:54px;justify-content:center}
 .use .ul{font:10.5px var(--px);color:var(--mute)}.use .tag{margin:0}.use i{width:1px;height:16px;background:var(--line)}
+.reft td:first-child{width:34%}.reft a{color:var(--ink);text-decoration:none}.reft a:hover b{color:var(--blue-d);text-decoration:underline}
 footer{margin-top:40px;padding:26px 0 40px;border-top:2px solid var(--blue-l);font-size:13px}
 footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.win .bd{padding:16px}}
@@ -149,7 +150,7 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <body>
 <nav class="top"><div class="wrap">
 <div class="row"><span class="lb">GO TO</span>
-<a href="#arch">架構・分工</a><a href="#outline">投影片大綱</a><a href="#req">老師要求</a><a href="#storyboard">個案分鏡</a><a href="#mindmap">產品線心智圖</a><a href="#logic">邏輯樹</a><a href="#tmmap">科管地圖</a><a href="#strategy">策略建議</a><a href="#audience">聽眾＋QA</a><a href="#schedule">時程</a><a href="#library">參考資料</a></div>
+<a href="#arch">架構・分工・時程</a><a href="#outline">投影片大綱</a><a href="#req">老師要求</a><a href="#storyboard">個案分鏡</a><a href="#mindmap">產品線心智圖</a><a href="#logic">邏輯樹</a><a href="#tmmap">科管地圖</a><a href="#strategy">策略建議</a><a href="#audience">聽眾＋QA</a><a href="#library">參考資料</a></div>
 <div class="row"><span class="lb">FIND ME</span>
 <a class="who B" href="#pB"><span class="ltr">B</span>Doris・Part 1 看見現象</a><a class="who A" href="#pA"><span class="ltr">A</span>小魚・Part 2 診斷與解方</a></div>
 </div></nav>
@@ -166,7 +167,7 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <div class="chips"><span class="chip">企業：Microsoft（台灣微軟）</span><span class="chip g">產品：Microsoft 365 Copilot</span><span class="chip y">產品線：AI Business Solutions</span><span class="chip r">12/18 報告 10'＋QA 2–3'・12/16 繳交</span></div>
 </div></div></div>
 
-<section id="arch"><div class="sh"><span class="num">01</span><h2>簡報架構與分工：兩段故事、換手一次</h2></div>
+<section id="arch"><div class="sh"><span class="num">01</span><h2>簡報架構、分工與時程</h2></div>
 <p class="lead">每個 Part 先看大標題，再看故事線（這段要讓聽眾相信什麼），最後是章節摘要。兩人各 4:50、各 6–7 頁，合計 9:40，留 20 秒緩衝。依強項分：Doris 負責數據與市場，小魚負責客戶情境、技術與解方。</p>
 <div class="timebar" id="timebar"></div>
 <div class="parts" style="grid-template-columns:minmax(0,4.83fr) minmax(0,4.83fr) minmax(0,.33fr)"><div>Part 1・Doris 4:50</div><div>Part 2・小魚 4:50</div><div></div></div>
@@ -187,6 +188,8 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <li><b>會用到的圖</b>：<a href="#storyboard">分鏡 格 6</a>、<a href="#mindmap">心智圖 agents 與交付層</a>、<a href="#tmmap">科管地圖與前線圖</a>、<a href="#logic">邏輯樹 Q2–Q3</a>、<a href="#strategy">策略與藍圖</a></li>
 <li><b>QA 主答</b>：產品與技術、客戶導入情境、FDE 可行性、為何不選 Azure</li></ul></div>
 </div>
+<h3 style="margin:22px 0 4px;font-size:17px">時程</h3><p class="lead" style="margin-top:0">12/18 上台，簡報提前兩天在 12/16 繳交。粉色是組內進度，紫色是課程死線。</p>
+<div class="tl" id="tl"></div>
 </section>
 
 <section id="outline"><div class="sh"><span class="num">02</span><h2>投影片大綱（13 頁）</h2></div>
@@ -239,17 +242,14 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <div class="card warn" style="margin-top:14px"><div class="row2"><div class="ic r" data-i="shield"></div><div><h3>資料紅線</h3><p class="sm" style="margin:0">只用公開資料：財報與法說、官方部落格、新聞。非公開的客戶名稱、pipeline、內部數字、未公開 roadmap 一律不放；個人經驗寫成「實務上觀察到…」，不附數字。</p></div></div></div>
 </section>
 
-<section id="schedule"><div class="sh"><span class="num">10</span><h2>組內時程</h2></div>
-<p class="lead">12/18 上台，簡報提前兩天在 12/16 繳交。粉色是組內進度，紫色是課程死線。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>12/11 前做完自己的第 1–6 頁。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>12/11 前做完自己的第 7–13 頁，12/13 前把兩人的頁面合成一份。</span></div></div>
-<div class="tl" id="tl"></div>
-</section>
 
-<section id="library"><div class="sh"><span class="num">11</span><h2>參考資料庫</h2></div>
+
+<section id="library"><div class="sh"><span class="num">10</span><h2>參考資料庫</h2></div>
 <p class="lead">依投影片頁碼整理，每則附一句重點。標「廠商委託」的是微軟或 Google 自己出錢做的研究，引用時要說明，避免被問倒。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>按下面的「Doris 用」，只看自己那段要用的資料。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>按「小魚用」，只看自己那段要用的資料。</span></div></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--red)"></i><i style="background:var(--green)"></i></span>KEY_NUMBERS<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="grid g4" id="nums"></div></div></div>
 <div class="filters" id="filt"><button data-f="all" aria-pressed="true">全部</button><button data-f="B">Doris 用</button><button data-f="A">小魚用</button></div>
-<div id="refs"></div>
+<div class="card" style="padding:6px 10px"><table class="stack reft"><thead><tr><th>資料</th><th>重點</th><th>用在</th><th>誰</th></tr></thead><tbody id="refs"></tbody></table></div>
 </section>
 
 
@@ -383,61 +383,61 @@ $('tl').innerHTML=[['12/11','簡報完成（各自 Part）',''],['12/13','小魚
 
 
 
-const nums=[['30M+','M365 Copilot 付費席次（FY26 Q4）','財報 · p4','B'],['3.3%','付費 Copilot 占 M365 潛在用戶比例','二手估計，引用要註明 · p5','B'],['$21','Copilot Business 每人每月（SMB，1–300 席）','微軟官方 · p6 / R1','AB'],['$20–30','Claude、Gemini 企業方案每席月費區間','市場報導 · p6','B'],['67%','組織因素占台灣 AI 導入成效','台灣微軟 WTI · p8','A'],['37% vs 52%','已進生產 vs 仍在試點的企業','HCLTech · p5 / p8','AB'],['25 分鐘','英國政府 2 萬人試用，每天自評省下時間','微軟 WorkLab · p4','B'],['6,000 人','Frontier Company 進駐客戶的工程與產業專家','新聞 · p10','A']];
+const nums=[['30M+','M365 Copilot 付費席次（FY26 Q4）','財報 · 第 3 頁','B'],['3.3%','付費 Copilot 占 M365 潛在用戶比例','二手估計，要註明 · 第 6 頁','B'],['$21','Copilot Business 每人每月（SMB，1–300 席）','微軟官方 · 第 4–5、10 頁','AB'],['$20–30','Claude、Gemini 企業方案每席月費區間','市場報導 · 第 4–5 頁','B'],['67%','組織因素占台灣 AI 導入成效','台灣微軟 WTI · 第 8 頁','A'],['37% vs 52%','已進生產 vs 仍在試點的企業','HCLTech · 第 6、8 頁','AB'],['25 分鐘','英國政府 2 萬人試用，每天自評省下時間','微軟 WorkLab · 第 3 頁','B'],['6,000 人','Frontier Company 進駐客戶的工程與產業專家','新聞 · 第 10 頁','A']];
 $('nums').innerHTML=nums.map(n=>`<div class="num-c"><b>${n[0]}</b><span>${n[1]}</span><em>${n[2]}</em>${who(n[3])}</div>`).join('');
 const refs=[
 {t:'市場數據與財報',ic:'trending',it:[
-['Microsoft FY26 Q4 法說逐字稿','Motley Fool · 2026/8','席次突破 3,000 萬，淨增翻倍，週活躍度與 Outlook、Teams 相當','https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/','p4','B'],
-['Microsoft Q4 FY2026 分析','Futurum','席次由前季約 2,000 萬升到 3,000 萬以上；適合做成長條圖','https://futurumgroup.com/?p=93329','p4','B'],
-['FY26 Q2 關鍵數字','Neowin','1,500 萬付費席次、年增 160%，是長條圖的起點','https://www.neowin.net/news/microsoft-q2-2026-key-figures-include-copilot-windows-11-and-record-xbox-growth/','p4','B'],
-['30 Million Seats and Counting: the ROI question','Quisitive · 2026/9','席次多不代表有價值，關鍵在有沒有結構化的導入計畫','https://quisitive.com/30-million-seats-and-counting-the-copilot-roi-question-nobody-wants-to-answer/','p5','B'],
-['Microsoft Copilot for Enterprise: ROI & Adoption','TechJack Solutions','整理二手數據：付費比例約 3.3%、小公司週活躍率高於大企業','https://techjacksolutions.com/ai-tools/microsoft-copilot/microsoft-copilot-enterprise/','p5','B']]},
+['Microsoft FY26 Q4 法說逐字稿','Motley Fool · 2026/8','席次突破 3,000 萬，淨增翻倍，週活躍度與 Outlook、Teams 相當','https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/','第 3 頁','B'],
+['Microsoft Q4 FY2026 分析','Futurum','席次由前季約 2,000 萬升到 3,000 萬以上；適合做成長條圖','https://futurumgroup.com/?p=93329','第 3 頁','B'],
+['FY26 Q2 關鍵數字','Neowin','1,500 萬付費席次、年增 160%，是長條圖的起點','https://www.neowin.net/news/microsoft-q2-2026-key-figures-include-copilot-windows-11-and-record-xbox-growth/','第 3 頁','B'],
+['30 Million Seats and Counting: the ROI question','Quisitive · 2026/9','席次多不代表有價值，關鍵在有沒有結構化的導入計畫','https://quisitive.com/30-million-seats-and-counting-the-copilot-roi-question-nobody-wants-to-answer/','第 6 頁','B'],
+['Microsoft Copilot for Enterprise: ROI & Adoption','TechJack Solutions','整理二手數據：付費比例約 3.3%、小公司週活躍率高於大企業','https://techjacksolutions.com/ai-tools/microsoft-copilot/microsoft-copilot-enterprise/','第 6 頁','B']]},
 {t:'定價與中小企業方案',ic:'dollar',it:[
-['Lock in pricing on M365 Copilot Business bundles','Microsoft Tech Community · 2026/3','Copilot Business 專為中小企業設計，維持每人每月 21 美元','https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/act-now-lock-in-current-pricing-on-microsoft-365-copilot/ba-p/4502628','p6 / R1','AB'],
-['Partner-led SMB M365 Copilot','Microsoft Partner Blog','把中小企業交給夥伴主導銷售，促銷延到 2026 年底；直接支持 R1','https://partner.microsoft.com/en-US/blog/article/partner-led-smb-m365-copilot','R1','A'],
-['AI Business Solutions 夥伴頁','Microsoft Partner（繁中）','Copilot in 30 試用、M365 E7 與 Agent 365 上市','https://partner.microsoft.com/zh-hk/explore/solution-areas/ai-business-solutions','p2 / R3','AB'],
-['微軟推出 Copilot Cowork','數位時代','E7 旗艦方案月費 99 美元；Cowork 與 Anthropic 合作，屬多模型策略','https://www.bnext.com.tw/article/90271/microsoft-copilot-cowork-revolutionizes-enterprise-ai-application','p2 / p7','AB']]},
+['Lock in pricing on M365 Copilot Business bundles','Microsoft Tech Community · 2026/3','Copilot Business 專為中小企業設計，維持每人每月 21 美元','https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/act-now-lock-in-current-pricing-on-microsoft-365-copilot/ba-p/4502628','第 5、10 頁','AB'],
+['Partner-led SMB M365 Copilot','Microsoft Partner Blog','把中小企業交給夥伴主導銷售，促銷延到 2026 年底；直接支持 R1','https://partner.microsoft.com/en-US/blog/article/partner-led-smb-m365-copilot','第 10 頁','A'],
+['AI Business Solutions 夥伴頁','Microsoft Partner（繁中）','Copilot in 30 試用、M365 E7 與 Agent 365 上市','https://partner.microsoft.com/zh-hk/explore/solution-areas/ai-business-solutions','第 2、12 頁','AB'],
+['微軟推出 Copilot Cowork','數位時代','E7 旗艦方案月費 99 美元；Cowork 與 Anthropic 合作，屬多模型策略','https://www.bnext.com.tw/article/90271/microsoft-copilot-cowork-revolutionizes-enterprise-ai-application','第 2 頁','AB']]},
 {t:'競爭對手',ic:'flag',it:[
-['Google Launches Gemini Enterprise','Stocktwits · 2026/3','Gemini Enterprise 鎖定大型企業，正面對上 Copilot 與 ChatGPT Enterprise','https://stocktwits.com/news-articles/markets/equity/google-gemini-enterprise-launched-to-compete-microsoft-copilot-openai/ch67YdnR3Kk','p6','B'],
-['ChatGPT vs Claude vs Gemini Enterprise 2026','Tech Insider','三家企業方案定價與方案結構對照；部分價格為市場報導','https://www.tech-insider.org/chatgpt-vs-claude-vs-gemini-enterprise-2026/','p6','B'],
-['Google, Anthropic gun for OpenAI','The Stack','Gemini Enterprise 四個月賣出超過 800 萬席；ChatGPT for Work 約 700 萬','https://www.thestack.technology/google-anthropic-gun-for-openai/','p6','B'],
-['Claude overtakes ChatGPT in U.S. business AI payments','Latin Post · 2026/5','Ramp AI Index：付費給 Claude 的美國企業首度多於 ChatGPT','https://www.latinpost.com/articles/167388/20260515/claude-overtakes-chatgpt-us-business-ai-payments-first-time.htm','p6','B'],
-['Copilot vs Gemini Enterprise 比較頁','Microsoft 官方','微軟自己的競品說法：Google 兩套產品不共享脈絡、只用 Gemini 模型','https://www.microsoft.com/en-us/copilot/resources/compete-copilot-vs-gemini-enterprise','p6','B','v'],
-['Google Workspace vs Microsoft 365 AI report','Google 委託 Hypothesis Group · 2026/1','Google 角度的對照研究；跟上一則並列，呈現兩邊說法','https://services.google.com/fh/files/misc/gws_v_m365_ai_report_jan2026.pdf','p6','B','v']]},
+['Google Launches Gemini Enterprise','Stocktwits · 2026/3','Gemini Enterprise 鎖定大型企業，正面對上 Copilot 與 ChatGPT Enterprise','https://stocktwits.com/news-articles/markets/equity/google-gemini-enterprise-launched-to-compete-microsoft-copilot-openai/ch67YdnR3Kk','第 4–5 頁','B'],
+['ChatGPT vs Claude vs Gemini Enterprise 2026','Tech Insider','三家企業方案定價與方案結構對照；部分價格為市場報導','https://www.tech-insider.org/chatgpt-vs-claude-vs-gemini-enterprise-2026/','第 4–5 頁','B'],
+['Google, Anthropic gun for OpenAI','The Stack','Gemini Enterprise 四個月賣出超過 800 萬席；ChatGPT for Work 約 700 萬','https://www.thestack.technology/google-anthropic-gun-for-openai/','第 4–5 頁','B'],
+['Claude overtakes ChatGPT in U.S. business AI payments','Latin Post · 2026/5','Ramp AI Index：付費給 Claude 的美國企業首度多於 ChatGPT','https://www.latinpost.com/articles/167388/20260515/claude-overtakes-chatgpt-us-business-ai-payments-first-time.htm','第 4–5 頁','B'],
+['Copilot vs Gemini Enterprise 比較頁','Microsoft 官方','微軟自己的競品說法：Google 兩套產品不共享脈絡、只用 Gemini 模型','https://www.microsoft.com/en-us/copilot/resources/compete-copilot-vs-gemini-enterprise','第 4–5 頁','B','v'],
+['Google Workspace vs Microsoft 365 AI report','Google 委託 Hypothesis Group · 2026/1','Google 角度的對照研究；跟上一則並列，呈現兩邊說法','https://services.google.com/fh/files/misc/gws_v_m365_ai_report_jan2026.pdf','第 4–5 頁','B','v']]},
 {t:'導入落差與成效',ic:'alert',it:[
-['The Copilot Reality Check','Forrester','多數企業仍在試點，先在銷售、客服、分析等場景測試','https://www.forrester.com/blogs/the-copilot-reality-check-what-enterprise-adoption-data-reveals-about-the-ai-boom/','p5 / p8','AB'],
-['Leaders Scale Copilot Only Where Value Is','Forrester · Q1 2026','企業刻意限縮範圍，直到責任歸屬、成本與價值都清楚才擴大','https://www.forrester.com/report/leaders-scale-copilot-only-where-value-is-and-wont-do-so-without-proof/RES192474','R3','A'],
-['The ROI of AI with Enterprise Copilot','HCLTech','約 37% 已進生產、52% 仍在試點；產業型 copilot 需要懂流程','https://www.hcltech.com/blogs/roi-ai-measuring-productivity-gains-enterprise-copilot','p5 / R2','AB'],
-['What happens when you give 20,000 people Copilot','Microsoft WorkLab','英國政府 2 萬人試用三個月，平均每天自評省 25 分鐘以上','https://www.microsoft.com/en-us/worklab/ai-data-drop-what-happens-when-you-give-20000-people-copilot','p4','B','v'],
-['TEI of Microsoft Copilot Studio','Forrester（微軟委託）· 2025/9','預估 ROI 基準 106%、樂觀 216–314%；屬預測模型','https://tei.forrester.com/go/Microsoft/CopilotStudio/','R3','A','v'],
-['Why Copilot adoption is lagging: the ROI dilemma','Petri','企業猶豫的核心是 30 美元月費能否換到足夠生產力','https://petri.com/?p=774179','p5','B']]},
+['The Copilot Reality Check','Forrester','多數企業仍在試點，先在銷售、客服、分析等場景測試','https://www.forrester.com/blogs/the-copilot-reality-check-what-enterprise-adoption-data-reveals-about-the-ai-boom/','第 6、8 頁','AB'],
+['Leaders Scale Copilot Only Where Value Is','Forrester · Q1 2026','企業刻意限縮範圍，直到責任歸屬、成本與價值都清楚才擴大','https://www.forrester.com/report/leaders-scale-copilot-only-where-value-is-and-wont-do-so-without-proof/RES192474','第 12 頁','A'],
+['The ROI of AI with Enterprise Copilot','HCLTech','約 37% 已進生產、52% 仍在試點；產業型 copilot 需要懂流程','https://www.hcltech.com/blogs/roi-ai-measuring-productivity-gains-enterprise-copilot','第 6、11 頁','AB'],
+['What happens when you give 20,000 people Copilot','Microsoft WorkLab','英國政府 2 萬人試用三個月，平均每天自評省 25 分鐘以上','https://www.microsoft.com/en-us/worklab/ai-data-drop-what-happens-when-you-give-20000-people-copilot','第 3 頁','B','v'],
+['TEI of Microsoft Copilot Studio','Forrester（微軟委託）· 2025/9','預估 ROI 基準 106%、樂觀 216–314%；屬預測模型','https://tei.forrester.com/go/Microsoft/CopilotStudio/','第 12 頁','A','v'],
+['Why Copilot adoption is lagging: the ROI dilemma','Petri','企業猶豫的核心是 30 美元月費能否換到足夠生產力','https://petri.com/?p=774179','第 6 頁','B']]},
 {t:'Work Trend Index 與 Frontier Firm',ic:'users',it:[
-['2026 Work Trend Index Annual Report','Microsoft WorkLab','2 萬名 AI 使用者、10 國調查；重點從工具轉向營運模式','https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization','p8','A','v'],
-['Frontier Firms rebuilding the operating model','Microsoft Asia · 2026/6','領導者真正的工作是圍繞人機協作重設營運模式','https://news.microsoft.com/source/asia/2026/06/08/2026-work-trend-index-report-reveals-how-frontier-firms-are-rebuilding-the-operating-model-for-the-age-of-ai/','p8','A','v'],
-['Hong Kong’s AI adoption outpaces organizational change','Microsoft Asia','標題本身就是反向突出點：採用跑得比組織改變快','https://news.microsoft.com/source/asia/?p=107511','p8','A','v'],
-['微軟砸 25 億美元成立 Frontier Company','INSIDE','引台灣微軟工作趨勢指數：組織因素占 67%','https://www.inside.com.tw/article/41721-microsoft-frontier-company-ai-deployment','p8','A']]},
+['2026 Work Trend Index Annual Report','Microsoft WorkLab','2 萬名 AI 使用者、10 國調查；重點從工具轉向營運模式','https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization','第 8 頁','A','v'],
+['Frontier Firms rebuilding the operating model','Microsoft Asia · 2026/6','領導者真正的工作是圍繞人機協作重設營運模式','https://news.microsoft.com/source/asia/2026/06/08/2026-work-trend-index-report-reveals-how-frontier-firms-are-rebuilding-the-operating-model-for-the-age-of-ai/','第 8 頁','A','v'],
+['Hong Kong’s AI adoption outpaces organizational change','Microsoft Asia','標題本身就是反向突出點：採用跑得比組織改變快','https://news.microsoft.com/source/asia/?p=107511','第 8 頁','A','v'],
+['微軟砸 25 億美元成立 Frontier Company','INSIDE','引台灣微軟工作趨勢指數：組織因素占 67%','https://www.inside.com.tw/article/41721-microsoft-frontier-company-ai-deployment','第 8 頁','A']]},
 {t:'FDE 與 Frontier Company',ic:'link',it:[
-['Microsoft spending $2.5bn on deploying AI engineers','TechRadar','6,000 名專家直接進駐客戶，建置與優化 AI','https://techradar.com/pro/microsoft-is-spending-usd2-5bn-on-deploying-ai-engineers-to-its-customers','p10','A'],
-['Microsoft announces $2.5B Frontier Company','GeekWire','不是新法人，6,000 人多數本來就是微軟員工','https://www.geekwire.com/2026/microsoft-announces-2-5b-frontier-company-to','p10','A'],
-['Frontier Company 與多模型','The New Stack','Althoff 承認早期把 Copilot 綁單一模型商是錯誤','https://thenewstack.io/?p=22828866','p7 / p10','A'],
-['Microsoft, EY spend $1B on agentic AI','CIO','微軟 FDE 與 EY 共建能力，SI 夥伴型 FDE 的前例','https://www.cio.com/article/4176393/microsoft-ey-to-spend-1-billion-on-helping-customers-buy-agentic-ai.html','R1','A'],
-['FDEs are big tech’s latest gambit','ITPro','微軟與 AWS 都押注 FDE，人才成為最搶手職位','https://www.itpro.com/software/development/forward-deployed-engineers-are-big-techs-latest-gambit-to-drive-ai-adoption','p10','A'],
-['Microsoft launches $2.5B AI deployment business','The Next Web','AWS 兩天前才推 10 億美元版本，FDE 已是全產業做法','https://thenextweb.com/news/microsoft-frontier-company-2-5-billion-ai-deployment','p10','A']]},
+['Microsoft spending $2.5bn on deploying AI engineers','TechRadar','6,000 名專家直接進駐客戶，建置與優化 AI','https://techradar.com/pro/microsoft-is-spending-usd2-5bn-on-deploying-ai-engineers-to-its-customers','第 10 頁','A'],
+['Microsoft announces $2.5B Frontier Company','GeekWire','不是新法人，6,000 人多數本來就是微軟員工','https://www.geekwire.com/2026/microsoft-announces-2-5b-frontier-company-to','第 10 頁','A'],
+['Frontier Company 與多模型','The New Stack','Althoff 承認早期把 Copilot 綁單一模型商是錯誤','https://thenewstack.io/?p=22828866','第 2、10 頁','A'],
+['Microsoft, EY spend $1B on agentic AI','CIO','微軟 FDE 與 EY 共建能力，SI 夥伴型 FDE 的前例','https://www.cio.com/article/4176393/microsoft-ey-to-spend-1-billion-on-helping-customers-buy-agentic-ai.html','第 10 頁','A'],
+['FDEs are big tech’s latest gambit','ITPro','微軟與 AWS 都押注 FDE，人才成為最搶手職位','https://www.itpro.com/software/development/forward-deployed-engineers-are-big-techs-latest-gambit-to-drive-ai-adoption','第 10 頁','A'],
+['Microsoft launches $2.5B AI deployment business','The Next Web','AWS 兩天前才推 10 億美元版本，FDE 已是全產業做法','https://thenextweb.com/news/microsoft-frontier-company-2-5-billion-ai-deployment','第 10 頁','A']]},
 {t:'台灣在地案例與生態系',ic:'building',it:[
-['DevDays Asia 2026 台北','T客邦','聯強、宏碁資訊、遠傳等台廠一起做客製 agent','https://www.techbang.com/posts/133377-microsoft-devdays-asia-2026-ai-agents-copilot','p2 / R1','AB'],
-['Copilot 用戶破 3 千萬，台廠吃紅利','三立新聞','台系供應鏈在資安與客製化切入，可當 R1 夥伴名單','https://www.setn.com/news/1910847','R1','A'],
-['看微軟如何以 Copilot 與 AI Agent 重造客服','經理人','台灣微軟主管：以 Copilot 當入口、串各種 agent 跨流程','https://www.managertoday.com.tw/articles/view/70174','p2','B'],
-['Microsoft AI Summit 台北','T客邦','中信、華碩、某金控的導入案例，可放 R2 產業範本','https://www.techbang.com/posts/128310-microsoft-ai-summit-taipei-ai-agent-copilot','R2','A'],
-['台灣微軟客戶故事','Microsoft News 繁中','信義房屋先補資料地基、momo 智能客服','https://news.microsoft.com/source/asia/tag/customers-zh-hant/?lang=zh-hant','R2','A'],
-['微軟、LINE、邁達特聚焦 MarTech AI','INSIDE','CSP 代理商協助導入 Copilot，台灣夥伴生態的例子','https://www.inside.com.tw/article/35955-MetaAge','R1','A']]},
+['DevDays Asia 2026 台北','T客邦','聯強、宏碁資訊、遠傳等台廠一起做客製 agent','https://www.techbang.com/posts/133377-microsoft-devdays-asia-2026-ai-agents-copilot','第 2、10 頁','AB'],
+['Copilot 用戶破 3 千萬，台廠吃紅利','三立新聞','台系供應鏈在資安與客製化切入，可當 R1 夥伴名單','https://www.setn.com/news/1910847','第 10 頁','A'],
+['看微軟如何以 Copilot 與 AI Agent 重造客服','經理人','台灣微軟主管：以 Copilot 當入口、串各種 agent 跨流程','https://www.managertoday.com.tw/articles/view/70174','第 2 頁','B'],
+['Microsoft AI Summit 台北','T客邦','中信、華碩、某金控的導入案例，可放 R2 產業範本','https://www.techbang.com/posts/128310-microsoft-ai-summit-taipei-ai-agent-copilot','第 11 頁','A'],
+['台灣微軟客戶故事','Microsoft News 繁中','信義房屋先補資料地基、momo 智能客服','https://news.microsoft.com/source/asia/tag/customers-zh-hant/?lang=zh-hant','第 11 頁','A'],
+['微軟、LINE、邁達特聚焦 MarTech AI','INSIDE','CSP 代理商協助導入 Copilot，台灣夥伴生態的例子','https://www.inside.com.tw/article/35955-MetaAge','第 10 頁','A']]},
 {t:'課堂理論原典',ic:'bulb',it:[
-['Hughes (1983) Networks of Power','Johns Hopkins University Press','技術系統與「反向突出點」的出處','','p8','A'],
-['Henderson & Clark (1990) Architectural Innovation','Administrative Science Quarterly 35(1)','元件不變、連結方式改變的創新，現有廠商最容易看漏','','p7','A'],
-['Teece (1986) Profiting from Technological Innovation','Research Policy 15(6)','互補資產決定誰拿走創新的利潤','','p9','A'],
-['Foster (1986) Innovation: The Attacker’s Advantage','Summit Books','技術 S 曲線','','p7','A'],
-['Moore (1991) Crossing the Chasm','HarperBusiness','早期採用者與主流市場之間的鴻溝','','p5','B'],
-['Phaal, Farrukh & Probert (2004) Technology Roadmapping','Technological Forecasting & Social Change 71','T-Plan 多層技術藍圖','','p13','A']]}];
-const drawRefs=f=>{$('refs').innerHTML=refs.map(g=>{const it=g.it.filter(r=>f==='all'||r[5].includes(f));if(!it.length)return'';return `<div class="refgrp"><h3><span class="ic b" style="width:30px;height:30px">${I(g.ic,16)}</span>${g.t}</h3><div class="grid g3">${it.map(r=>`<div class="ref">${r[3]?`<a href="${r[3]}" target="_blank" rel="noopener">${r[0]}</a>`:`<b>${r[0]}</b>`}<div class="src">${r[1]}</div>${r[2]}<div><span class="tag">${r[4]}</span>${who(r[5])}${r[6]?'<span class="tag vd">廠商委託／官方</span>':''}</div></div>`).join('')}</div></div>`}).join('')};
+['Hughes (1983) Networks of Power','Johns Hopkins University Press','技術系統與「反向突出點」的出處','','第 8 頁','A'],
+['Henderson & Clark (1990) Architectural Innovation','Administrative Science Quarterly 35(1)','元件不變、連結方式改變的創新，現有廠商最容易看漏','','第 8 頁','A'],
+['Teece (1986) Profiting from Technological Innovation','Research Policy 15(6)','互補資產決定誰拿走創新的利潤','','第 9 頁','A'],
+['Foster (1986) Innovation: The Attacker’s Advantage','Summit Books','技術 S 曲線','','第 12 頁','A'],
+['Moore (1991) Crossing the Chasm','HarperBusiness','早期採用者與主流市場之間的鴻溝','','第 6 頁','B'],
+['Phaal, Farrukh & Probert (2004) Technology Roadmapping','Technological Forecasting & Social Change 71','T-Plan 多層技術藍圖','','第 13 頁','A']]}];
+const drawRefs=f=>{$('refs').innerHTML=refs.map(g=>{const it=g.it.filter(r=>f==='all'||r[5].includes(f));if(!it.length)return'';return `<tr class="part"><td colspan="4"><span style="display:inline-flex;vertical-align:-3px;margin-right:6px">${I(g.ic,16)}</span>${g.t}</td></tr>`+it.map(r=>`<tr><td>${r[3]?`<a href="${r[3]}" target="_blank" rel="noopener"><b>${r[0]}</b></a>`:`<b>${r[0]}</b>`}<div class="mute" style="font-size:12px">${r[1]}${r[6]?' · <span class="tag vd" style="margin:0">廠商委託／官方</span>':''}</div></td><td>${r[2]}</td><td class="n">${r[4]}</td><td>${who(r[5])}</td></tr>`).join('')}).join('')};
 drawRefs('all');
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRefs(b.dataset.f)});
 
