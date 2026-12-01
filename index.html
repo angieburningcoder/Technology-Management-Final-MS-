@@ -250,7 +250,7 @@ document.querySelectorAll('[data-icons]').forEach(e=>e.innerHTML=e.dataset.icons
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I(e.dataset.i));
 const C={b:'#A86A71',bl:'#F9ECEC',bm:'#CF959A',r:'#8A70A0',rl:'#F4EEF8',rm:'#B49BC4',g:'#6F8762',gl:'#EFF3EA',gm:'#AEBF9F',y:'#A8823F',yl:'#FAF2E6',ym:'#E3C08F',ink:'#3F3437',mute:'#8E7F82',line:'#EBDDDA'};
 
-$('reqs').innerHTML=[['users','r','每組 3 人','我們 2 人一組，兩段各自完整負責','AB'],['building','b','選一家高科技企業','Microsoft，以台灣微軟的市場與交付為觀察點','B'],['app','g','選一個產品或服務','Microsoft 365 Copilot（ABS 旗艦）','B'],['bulb','y','用課堂概念分析並提出策略','Hughes 技術系統、S 曲線、架構創新、互補資產；R1–R3 與藍圖','A']]
+$('reqs').innerHTML=[['building','b','選一家高科技企業','Microsoft，以台灣微軟的市場與交付為觀察點','B'],['app','g','選一個產品或服務','Microsoft 365 Copilot（ABS 旗艦）','B'],['bulb','y','用課堂概念分析並提出策略','Hughes 技術系統、S 曲線、架構創新、互補資產；R1–R3 與藍圖','A']]
 .map(r=>`<div class="card"><div class="row2"><div class="ic ${r[1]}">${I(r[0])}</div><div><h3>${r[2]}</h3><p class="sm mute" style="margin:0">${r[3]}</p>${who(r[4])}</div></div></div>`).join('');
 
 {
