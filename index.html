@@ -167,24 +167,25 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 </div></div></div>
 
 <section id="arch"><div class="sh"><span class="num">01</span><h2>簡報架構與分工：兩段故事、換手一次</h2></div>
-<p class="lead">每個 Part 先看大標題，再看故事線（這段要讓聽眾相信什麼），最後是章節摘要。合計 9:50，留 10 秒緩衝。</p>
+<p class="lead">每個 Part 先看大標題，再看故事線（這段要讓聽眾相信什麼），最後是章節摘要。合計 9:40，留 20 秒緩衝。依強項分：Doris 負責數據與市場，小魚負責客戶情境、技術與解方。</p>
 <div class="timebar" id="timebar"></div>
-<div class="parts"><div>Part 1・Doris 4:40</div><div>Part 2・小魚 5:10</div><div></div></div>
+<div class="parts" style="grid-template-columns:minmax(0,4.33fr) minmax(0,5.33fr) minmax(0,.33fr)"><div>Part 1・Doris 4:20</div><div>Part 2・小魚 5:20</div><div></div></div>
 <div class="spine" id="spine"></div>
 <div class="grid g2" style="margin-top:16px">
-<div class="card person B" id="pB"><div class="row2"><div class="ic r" data-i="trending"></div><div><span class="tag pB">B · Doris</span><h3 style="margin-top:4px">Doris 要準備的</h3></div></div>
+<div class="card person B" id="pB"><div class="row2"><div class="ic r" data-i="trending"></div><div><span class="tag pB">B · Doris</span><h3 style="margin-top:4px">Doris｜數據與市場</h3></div></div>
 <ul class="sm">
-<li><b>講</b>：Part 1 全部（投影片 1–6，4:40）</li>
-<li><b>做</b>：席次圖、競品比較表、demo 影片（小魚可協助錄製），並定好整份投影片模板</li>
-<li><b>會用到的圖</b>：<a href="#storyboard">個案分鏡 格 1–5</a>、<a href="#mindmap">產品線心智圖</a>、<a href="#logic">邏輯樹 Q1</a></li>
-<li><b>QA 主答</b>：競品差異、定價、市場規模</li>
-<li><b>交棒句</b>：「買了不等於用了。為什麼？交給小魚。」</li></ul></div>
-<div class="card person" id="pA"><div class="row2"><div class="ic b" data-i="tree"></div><div><span class="tag pA">A · 小魚</span><h3 style="margin-top:4px">小魚要準備的</h3></div></div>
+<li><b>講</b>：Part 1 全部（投影片 1–5，4:20）</li>
+<li><b>做</b>：席次圖、試點落差圖、競品＋定價比較表，並定好整份投影片模板</li>
+<li><b>數據總管</b>：兩個 Part 用到的數字都由 Doris 核對出處（含小魚 R3 的定價）</li>
+<li><b>會用到的圖</b>：<a href="#mindmap">心智圖上三層</a>、<a href="#storyboard">分鏡 格 3–5</a>、<a href="#logic">邏輯樹 Q1</a>、<a href="#library">數字速查與競爭資料</a></li>
+<li><b>QA 主答</b>：競品差異、定價、市場規模、任何數字出處</li>
+<li><b>交棒句</b>：「數字告訴我們買了不等於用了。真實的客戶卡在哪？交給小魚。」</li></ul></div>
+<div class="card person" id="pA"><div class="row2"><div class="ic b" data-i="tree"></div><div><span class="tag pA">A · 小魚</span><h3 style="margin-top:4px">小魚｜客戶情境、技術與解方</h3></div></div>
 <ul class="sm">
-<li><b>講</b>：Part 2 全部（投影片 7–13，5:10）</li>
-<li><b>做</b>：前線圖、互補資產圖、T-Plan 藍圖；12/13 前統整整份簡報</li>
-<li><b>會用到的圖</b>：<a href="#tmmap">科管地圖</a>、<a href="#tmmap">反向突出點前線圖</a>、<a href="#logic">邏輯樹 Q2–Q3</a>、<a href="#strategy">策略與藍圖</a>、<a href="#storyboard">分鏡 格 6</a></li>
-<li><b>QA 主答</b>：技術差異、FDE 可行性、為何不選 Azure</li></ul></div>
+<li><b>講</b>：Part 2 全部（投影片 6–13，5:20）</li>
+<li><b>做</b>：客戶情境 demo、前線圖、互補資產圖、T-Plan 藍圖；12/13 前統整整份簡報</li>
+<li><b>會用到的圖</b>：<a href="#storyboard">分鏡 格 1–2、6</a>、<a href="#mindmap">心智圖 agents 與交付層</a>、<a href="#tmmap">科管地圖與前線圖</a>、<a href="#logic">邏輯樹 Q2–Q3</a>、<a href="#strategy">策略與藍圖</a></li>
+<li><b>QA 主答</b>：產品與技術、客戶導入情境、FDE 可行性、為何不選 Azure</li></ul></div>
 </div>
 </section>
 
@@ -198,13 +199,13 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <div class="grid g4" id="reqs"></div></section>
 
 <section id="storyboard"><div class="sh"><span class="num">04</span><h2>個案故事：Copilot 的六個轉折</h2></div>
-<p class="lead">投影片可以直接照格子畫；灰色小標是資料來源。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 格 1–5 → 1-2、1-3（p2–p5）<i></i><a class="tag pA" href="#pA">小魚</a> 格 6 → 2-4 解方開場（p10）</div>
+<p class="lead">投影片可以直接照格子畫；灰色小標是資料來源。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 格 3–5 → 1-3 席次與試點落差（p3–p4）<i></i><a class="tag pA" href="#pA">小魚</a> 格 1–2 → 2-1 客戶情境（p6）；格 6 → 2-4 解方開場（p10）</div>
 <div class="grid sbg" id="story"></div>
 <div class="quote"><div class="k">67%</div><div>台灣微軟《2026 工作趨勢指數》：影響 AI 導入成效的因素中，組織文化、主管支持與人才管理占 67%，是個人使用意願的兩倍以上。<br><b>這份報告要回答：工具已經夠好了，那卡住的最後一哩是什麼？誰來補？</b></div></div>
 </section>
 
 <section id="mindmap"><div class="sh"><span class="num">05</span><h2>ABS 產品線心智圖</h2></div>
-<p class="lead">讀圖重點標在圖下方的編號。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 1-2 它是什麼（p2）<i></i><a class="tag pA" href="#pA">小魚</a> 2-4 回指「交付層」是解方所在（p10）</div>
+<p class="lead">讀圖重點標在圖下方的編號。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 1-2 只講上三層定位（p2）<i></i><a class="tag pA" href="#pA">小魚</a> 2-1 細講 agents 層、2-4 回指交付層（p6、p10）</div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--blue)"></i><i style="background:var(--blue)"></i></span>ABS_PRODUCT_MAP<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="svgwrap"><svg id="mind" viewBox="0 0 1000 540" role="img" aria-label="AI Business Solutions 產品線心智圖"></svg></div>
 <div class="notes"><span><b>1</b>Copilot 是 UI，agents 是做事的人，Graph／Work IQ 是公司知識，缺一層就「不準」</span><span><b>2</b>平台走多模型（OpenAI、Anthropic 等）</span><span><b>3</b>產品已齊，缺的是把它接進流程的人</span></div>
@@ -217,7 +218,7 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 </section>
 
 <section id="tmmap"><div class="sh"><span class="num">07</span><h2>科技管理地圖：主理論在上，概念掛在下面</h2></div>
-<p class="lead">每個課堂概念都要導到一個建議；導不到的就不放，10 分鐘放不下。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pA" href="#pA">小魚</a> 主用：2-1 到 2-3（p7–p9），前線圖在 p8<i></i><a class="tag pB" href="#pB">Doris</a> 擴散鴻溝 → 1-3（p5）、平台策略 → 1-4（p6）</div>
+<p class="lead">每個課堂概念都要導到一個建議；導不到的就不放，10 分鐘放不下。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pA" href="#pA">小魚</a> 主用：2-2、2-3（p7–p9），前線圖在 p8<i></i><a class="tag pB" href="#pB">Doris</a> 擴散鴻溝 → 1-3（p5）、平台策略 → 1-4（p6）</div>
 <div class="theory"><span class="pill">MAIN THEORY · TECHNOLOGICAL SYSTEMS (HUGHES)</span><h3 style="margin:8px 0 2px;font-size:19px">技術系統的速度，由最慢的那一塊決定</h3><p class="mute sm" style="margin:0">模型、平台、agents 都在往前跑；落後的「反向突出點」是組織採用。其他概念掛在底下，當每段的分析工具。</p></div>
 <div class="cols" id="cols"></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--red)"></i><i style="background:var(--red)"></i><i style="background:var(--red)"></i></span>REVERSE_SALIENT<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
@@ -226,13 +227,13 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 </section>
 
 <section id="strategy"><div class="sh"><span class="num">08</span><h2>策略建議與 T-Plan 三年藍圖</h2></div>
-<p class="lead">建議與藍圖是組內提案。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pA" href="#pA">小魚</a> 2-4、2-5（p10–p13）<i></i><a class="tag pB" href="#pB">Doris</a> 1-4 競爭頁可預告 R3 的定價角度</div>
+<p class="lead">建議與藍圖是組內提案。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pA" href="#pA">小魚</a> 2-4、2-5（p10–p13）<i></i><a class="tag pB" href="#pB">Doris</a> 提供 R3 定價與 KPI 數據</div>
 <div class="grid g3" id="recs"></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i></span>T-PLAN_ROADMAP<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="road" id="road"></div></div></div>
 </section>
 
-<section id="audience"><div class="sh"><span class="num">09</span><h2>聽眾也打分 ＋ QA 預備</h2></div><p class="lead">開場與結尾的互動設計，加上預先準備的 QA。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 開場舉手、demo、競品與定價 QA<i></i><a class="tag pA" href="#pA">小魚</a> 一句話結論、FDE 與技術 QA</div>
+<section id="audience"><div class="sh"><span class="num">09</span><h2>聽眾也打分 ＋ QA 預備</h2></div><p class="lead">開場與結尾的互動設計，加上預先準備的 QA。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 開場舉手、競品／定價／數字 QA<i></i><a class="tag pA" href="#pA">小魚</a> 客戶情境 demo、一句話結論、技術與 FDE QA</div>
 <div class="grid g4" id="aud"></div>
 <div class="card" style="margin-top:14px;padding:6px 10px"><table class="stack"><thead><tr><th>可能的問題</th><th>答題方向</th><th>誰</th></tr></thead><tbody id="qa"></tbody></table></div>
 <div class="card warn" style="margin-top:14px"><div class="row2"><div class="ic r" data-i="shield"></div><div><h3>資料紅線</h3><p class="sm" style="margin:0">只用公開資料：財報與法說、官方部落格、新聞。非公開的客戶名稱、pipeline、內部數字、未公開 roadmap 一律不放；個人經驗寫成「實務上觀察到…」，不附數字。</p></div></div></div>
@@ -353,16 +354,16 @@ $('front').innerHTML=s;
 }
 
 
-const spine=[{p:'B',lab:'PART 1 · DORIS · 4:40',title:'看見現象',hook:'「大家都在買 Copilot，但真的有在用嗎？」',line:'先用舉手調查確認大家都聽過 Copilot，再說它是什麼、賣得多好；最後丟出反差：席次一直漲，但組織還沒用起來，對手也在搶同一個入口。',ch:[['1-1','開場：你用過 Copilot 嗎？','舉手調查拉近距離，拋出今天的核心問題','p1','0:30',[]],['1-2','它是什麼：ABS 產品線與 Copilot','用心智圖說 Copilot 是整條產品線的入口，30 秒 demo 讓大家看它怎麼做事','p2–3','1:20',[['mindmap','心智圖'],['storyboard','分鏡 1–2']]],['1-3','賣得很好，卻卡住了','席次半年翻倍，但多數企業還在試點：買了不等於用了','p4–5','1:40',[['storyboard','分鏡 3–5'],['logic','邏輯樹 Q1']]],['1-4','對手在搶同一個入口','Google、OpenAI、Anthropic 都在搶企業 AI 入口；交棒：為什麼卡住？','p6','1:10',[['library','競爭資料']]]]},
-{p:'A',lab:'PART 2 · 小魚 · 5:10',title:'診斷與解方',hook:'「卡住的不是 AI，是組織。那誰來搭橋？」',line:'用課堂理論診斷瓶頸：技術都跑在前面，落後的是組織採用（反向突出點）；說明微軟手上有哪些互補資產，最後提出三個台灣尺寸的解方和三年藍圖。',ch:[['2-1','Agent 是一條新的 S 曲線','元件都不新，新的是怎麼接；客戶缺的是架構知識','p7','0:50',[['tmmap','科管地圖']]],['2-2','瓶頸在組織，不在模型','反向突出點：模型、平台、agents 都在前面，組織採用落後（67%）','p8','1:00',[['tmmap','前線圖'],['logic','邏輯樹 Q2']]],['2-3','微軟真正的護城河','M365 裝機、Graph 資料、治理與夥伴網路，讓微軟最有機會補這一哩','p9','0:40',[['tmmap','科管地圖']]],['2-4','三個解方','R1 夥伴型 FDE、R2 台灣產業 agent 範本、R3 從賣席次到賣成果','p10–12','2:10',[['strategy','策略建議'],['storyboard','分鏡 6'],['mindmap','心智圖交付層']]],['2-5','三年藍圖與結論','T-Plan 藍圖，回扣開場：工具夠好了，缺的是把它接進公司的人','p13','0:30',[['strategy','T-Plan 藍圖']]]]}];
+const spine=[{p:'B',lab:'PART 1 · DORIS · 4:20',title:'用數字看見現象',hook:'「大家都在買 Copilot，但真的有在用嗎？」',line:'先用舉手調查確認大家都聽過 Copilot，一句話定位它是什麼；接著用數字說話：席次半年翻倍，但多數企業還停在試點，對手也用更便宜的方案搶同一個入口。',ch:[['1-1','開場：你用過 Copilot 嗎？','舉手調查拉近距離，拋出今天的核心問題','p1','0:30',[]],['1-2','一句話定位：AI 時代的 Office 入口','只講心智圖最上面三層：體驗、agents、資料，不講技術細節','p2','0:40',[['mindmap','心智圖']]],['1-3','賣得很好，卻卡在試點','席次 1,500 萬→3,000 萬+；但只有約 37% 進到正式流程、付費滲透約 3.3%','p3–4','1:50',[['storyboard','分鏡 3–5'],['library','數字速查'],['logic','邏輯樹 Q1']]],['1-4','對手在搶同一個入口','Gemini、ChatGPT、Claude 企業方案的席次與定價比較；交棒：真實客戶卡在哪？','p5','1:20',[['library','競爭與定價資料']]]]},
+{p:'A',lab:'PART 2 · 小魚 · 5:20',title:'從客戶情境診斷，再給解方',hook:'「卡住的不是 AI，是組織。那誰來搭橋？」',line:'用一個台灣客戶的一天，讓大家看到 Copilot 接好和沒接好的差別；再用課堂理論說明瓶頸在組織採用（反向突出點），最後提出三個台灣尺寸的解方和三年藍圖。',ch:[['2-1','一個台灣客戶的一天','預錄 demo＋示意情境：資料接好時 agent 能跑完流程；沒接好時員工只拿來寫信','p6','0:50',[['storyboard','分鏡 1–2'],['mindmap','心智圖 agents 層']]],['2-2','瓶頸在組織，不在模型','S 曲線＋架構創新：元件不新，接法新；反向突出點：組織採用落後（67%）','p7–8','1:20',[['tmmap','科管地圖'],['tmmap','前線圖'],['logic','邏輯樹 Q2']]],['2-3','微軟真正的護城河','M365 裝機、Graph 資料、治理與夥伴網路，讓微軟最有機會補這一哩','p9','0:40',[['tmmap','科管地圖']]],['2-4','三個解方','R1 夥伴型 FDE、R2 台灣產業 agent 範本、R3 從賣席次到賣成果（定價數據由 Doris 提供）','p10–12','2:10',[['strategy','策略建議'],['storyboard','分鏡 6'],['mindmap','心智圖交付層']]],['2-5','三年藍圖與結論','T-Plan 藍圖，回扣開場：工具夠好了，缺的是把它接進公司的人','p13','0:20',[['strategy','T-Plan 藍圖']]]]}];
 $('spine').innerHTML=spine.map(p=>`<div class="part ${p.p}"><div class="ph">${p.lab}</div><h3>${p.title}</h3><p class="hook">${p.hook}</p><div class="storyline"><b>STORYLINE · 故事線</b>${p.line}</div>${p.ch.map(c=>`<div class="ch"><span class="k">${c[0]}</span><div><h4>${c[1]}</h4><p>${c[2]}</p><div class="figs">${c[5].map(f=>`<a href="#${f[0]}">${f[1]}</a>`).join('')}</div></div><span class="t">${c[3]}<br>${c[4]}</span></div>`).join('')}</div>`).join('');
-const seg=[['B','開場',30],['B','產品線',50],['B','Demo',30],['B','席次',50],['B','鴻溝',50],['B','競爭',70],['A','S曲線',50],['A','反向突出',60],['A','互補資產',40],['A','R1',50],['A','R2',40],['A','R3',40],['A','結論',30],['X','',10]];
+const seg=[['B','開場',30],['B','定位',40],['B','席次',50],['B','試點落差',60],['B','競爭定價',80],['A','客戶情境',50],['A','S曲線',40],['A','反向突出',40],['A','護城河',40],['A','R1',50],['A','R2',40],['A','R3',40],['A','結論',20],['X','',20]];
 const tot=seg.reduce((a,b)=>a+b[2],0),mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('timebar').innerHTML=seg.map(s=>`<div class="${s[0]}" style="width:${s[2]/tot*100}%" title="${s[1]} ${mm(s[2])}">${s[2]>=40?`<span>${s[1]}</span><span>${mm(s[2])}</span>`:''}</div>`).join('');
 
-const sl=[['p','Part 1｜Doris｜看見現象（4:40）—「大家都在買 Copilot，但真的有在用嗎？」'],['1','我們先做個調查','封面＋舉手：「用過 Copilot 的請舉手」','B','0:30'],['2','ABS 是一條產品線，Copilot 是入口','產品線心智圖','B','0:50'],['3','30 秒看 Copilot 怎麼做事','預錄 agent demo','B','0:30'],['4','席次半年翻倍','席次長條圖','B','0:50'],['5','買了不等於用了','個案時間軸＋67%＋鴻溝圖','B','0:50'],['6','對手在搶同一個入口','Google、OpenAI、Anthropic 企業方案比較（公開資訊）','B','1:10'],
-['p','Part 2｜小魚｜診斷與解方（5:10）—「卡住的不是 AI，是組織。那誰來搭橋？」'],['7','Agent 是一條新的 S 曲線','S 曲線＋架構創新','A','0:50'],['8','瓶頸不在模型，在組織','反向突出點前線圖','A','1:00'],['9','微軟真正的護城河','互補資產四格','A','0:40'],['10','R1：把 FDE 做成台灣的尺寸','夥伴型 FDE 小隊架構','A','0:50'],['11','R2：賣場景，不賣功能','產業 agent 範本三格','A','0:40'],['12','R3：從賣席次到賣成果','KPI 對照表','A','0:40'],['13','三年藍圖與一句話結論','T-Plan 藍圖＋回扣開場調查','A','0:30']];
-const chap={1:'1-1',2:'1-2',3:'1-2',4:'1-3',5:'1-3',6:'1-4',7:'2-1',8:'2-2',9:'2-3',10:'2-4',11:'2-4',12:'2-4',13:'2-5'};
+const sl=[['p','Part 1｜Doris｜用數字看見現象（4:20）—「大家都在買 Copilot，但真的有在用嗎？」'],['1','我們先做個調查','封面＋舉手：「用過 Copilot 的請舉手」','B','0:30'],['2','Copilot 是 AI 時代的 Office 入口','心智圖上三層（不講技術細節）','B','0:40'],['3','席次半年翻倍','席次長條圖 15M → 30M+','B','0:50'],['4','但多數企業還卡在試點','37% vs 52%、付費滲透約 3.3%、67%','B','1:00'],['5','對手在搶同一個入口','Gemini、ChatGPT、Claude 席次與定價比較表','B','1:20'],
+['p','Part 2｜小魚｜從客戶情境診斷，再給解方（5:20）—「卡住的不是 AI，是組織。那誰來搭橋？」'],['6','一個台灣客戶的一天','預錄 demo＋接好 vs 沒接好的對照','A','0:50'],['7','Agent 是一條新的 S 曲線','S 曲線＋架構創新','A','0:40'],['8','瓶頸不在模型，在組織','反向突出點前線圖','A','0:40'],['9','微軟真正的護城河','互補資產四格','A','0:40'],['10','R1：把 FDE 做成台灣的尺寸','夥伴型 FDE 小隊架構','A','0:50'],['11','R2：賣場景，不賣功能','產業 agent 範本三格','A','0:40'],['12','R3：從賣席次到賣成果','KPI 對照表＋定價（Doris 提供數據）','A','0:40'],['13','三年藍圖與一句話結論','T-Plan 藍圖＋回扣開場調查','A','0:20']]
+const chap={1:'1-1',2:'1-2',3:'1-3',4:'1-3',5:'1-4',6:'2-1',7:'2-2',8:'2-2',9:'2-3',10:'2-4',11:'2-4',12:'2-4',13:'2-5'};
 $('slides').innerHTML=sl.map(r=>r[0]==='p'?`<tr class="part"><td colspan="5">${r[1]}</td></tr>`:`<tr><td>${r[0]}</td><td><span class="tag" style="margin:0 6px 0 0">${chap[r[0]]}</span><b>${r[1]}</b></td><td>${r[2]}</td><td>${who(r[3])}</td><td class="n">${r[4]}</td></tr>`).join('');
 
 $('recs').innerHTML=[['users','b','R1 · 夥伴型 FDE 小隊','Frontier Company 6,000 人以大型企業為主；台灣多中小企業，養不起專屬 FDE。建議 1 位微軟 SE 帶 2–3 位 SI 夥伴工程師，以「一個流程、一個 agent、90 天」打樣，做完交夥伴維運。','反向突出點 · 互補資產'],['grid','g','R2 · 台灣產業 agent 範本','先做製造、金融、零售三套（報價、對帳、客服），把架構知識打包，降低主流市場學習成本，也成為行銷案例。','架構創新 · 擴散鴻溝'],['dollar','y','R3 · 從賣席次到賣成果','對內 KPI 從「賣出幾席」改成週活躍與 agent 執行次數；對外搭配用量計價（GitHub Copilot 已轉用量計費）。','S 曲線 · 平台策略']]
@@ -371,10 +372,10 @@ $('recs').innerHTML=[['users','b','R1 · 夥伴型 FDE 小隊','Frontier Company
 const road=[['','2027 H1','2027 H2','2028'],['trending','市場','大型企業擴席','中型企業打樣','中小企業規模化'],['grid','產品／範本','製造、金融範本','零售範本、夥伴可自建','範本市集'],['users','交付','2–3 組夥伴型 FDE','夥伴認證制度','夥伴主導、微軟顧品質'],['target','指標','週活躍率','agent 執行次數','可量化的客戶成果']];
 $('road').innerHTML=road.map((r,i)=>i===0?r.map(c=>`<div class="h">${c}</div>`).join(''):`<div class="l">${I(r[0],16)}${r[1]}</div>`+r.slice(2).map(c=>`<div>${c}</div>`).join('')).join('');
 
-$('aud').innerHTML=[['users','r','開場舉手','「用過 Copilot 的請舉手」，結尾第 13 頁再回頭問一次','B'],['play','b','30 秒 demo','預錄影片，比十句說明有用；不要現場連線','B'],['help','g','縮寫配中文','FDE 第一次出現就說「進駐客戶的工程師」','AB'],['spark','y','一句話記住','「工具已經夠好，缺的是把它接進公司的人」','A']]
+$('aud').innerHTML=[['users','r','開場舉手','「用過 Copilot 的請舉手」，結尾第 13 頁再回頭問一次','B'],['play','b','客戶情境 demo','預錄「一個客戶的一天」，接好 vs 沒接好對照；不要現場連線','A'],['help','g','縮寫配中文','FDE 第一次出現就說「進駐客戶的工程師」','AB'],['spark','y','一句話記住','「工具已經夠好，缺的是把它接進公司的人」','A']]
 .map(a=>`<div class="card"><div class="row2"><div class="ic ${a[1]}">${I(a[0])}</div><div><h3>${a[2]}</h3><p class="sm mute" style="margin:0">${a[3]}</p>${who(a[4])}</div></div></div>`).join('');
 
-$('qa').innerHTML=[['Copilot 跟 ChatGPT Enterprise、Gemini 差在哪？','差在資料與權限已在 M365 裡（互補資產），不在模型本身','B'],['3,000 萬席次占 M365 商用用戶多少？','事先查好官方最新商用席次再答，不要估','B'],['微軟已有 Frontier Company，R1 不就重複？','規模與客群不同：它攻大型企業，我們補中小企業那段','A'],['為什麼不選 Azure？','聽眾無感；Copilot 是 end user 碰得到的產品','A'],['你們會不會太站在微軟的角度？','只用公開資料，競爭頁也平衡呈現對手優勢','AB']]
+$('qa').innerHTML=[['Copilot 跟 ChatGPT Enterprise、Gemini 差在哪？','差在資料與權限已在 M365 裡（互補資產），不在模型本身','B'],['3,000 萬席次占 M365 商用用戶多少？','事先查好官方最新商用席次再答，不要估','B'],['微軟已有 Frontier Company，R1 不就重複？','規模與客群不同：它攻大型企業，我們補中小企業那段','A'],['為什麼不選 Azure？','聽眾無感；Copilot 是 end user 碰得到的產品','A'],['這個客戶情境是真的嗎？','示意情境，依公開案例（信義房屋、中信等）組合，不代表單一客戶','A'],['你們會不會太站在微軟的角度？','只用公開資料，競爭頁也平衡呈現對手優勢','AB']]
 .map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${who(q[2])}</td></tr>`).join('');
 
 $('tl').innerHTML=[['12/11','簡報完成（各自 Part）',''],['12/13','小魚統整完整份簡報',''],['12/16','提前兩天繳交簡報','d'],['12/18','上台 10′＋QA 2–3′','d']].map(t=>`<div class="${t[2]}"><b>${t[0]}</b>${t[1]}</div>`).join('');
