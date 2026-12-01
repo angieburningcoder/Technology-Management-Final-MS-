@@ -138,8 +138,8 @@ tr.part td{background:var(--bar);font-weight:700;font-size:13px}
 .ch h4{margin:0;font-size:15px}.ch p{margin:2px 0 4px;font-size:13.5px;color:var(--mute)}
 .ch .t{font-size:12.5px;color:var(--mute);white-space:nowrap;text-align:right}
 .ch .figs a{font-size:12px;margin-right:6px;color:var(--ink)}
-.use{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;margin:2px 0 12px;font-size:13.5px}
-.use a.tag{text-decoration:none}.use .ul{font:10.5px var(--px);color:var(--mute)}.use .tag{margin:0}.use i{width:1px;height:16px;background:var(--line)}
+.use{display:block;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:2px 0 12px;font-size:14px}.use .uh{font-weight:700;font-size:13px;color:var(--mute);margin-bottom:4px}.use .ur{display:flex;gap:10px;align-items:baseline;padding:3px 0}.use .ur .tag{flex:none;margin:0;text-decoration:none;width:54px;justify-content:center}
+.use .ul{font:10.5px var(--px);color:var(--mute)}.use .tag{margin:0}.use i{width:1px;height:16px;background:var(--line)}
 footer{margin-top:40px;padding:26px 0 40px;border-top:2px solid var(--blue-l);font-size:13px}
 footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.win .bd{padding:16px}}
@@ -199,26 +199,26 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 <div class="grid g4" id="reqs"></div></section>
 
 <section id="storyboard"><div class="sh"><span class="num">04</span><h2>個案故事：Copilot 的六個轉折</h2></div>
-<p class="lead">投影片可以直接照格子畫；灰色小標是資料來源。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 格 1–2 → 1-2 定位（p2）；格 3–4 → 1-3（p3–p5）；格 5 斷崖 → 1-4 交棒畫面（p6）<i></i><a class="tag pA" href="#pA">小魚</a> 格 6 搭橋 → 2-4 解方開場（p10）</div>
+<p class="lead">投影片可以直接照格子畫；灰色小標是資料來源。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>第 1、2 格放在第 2 頁，介紹 Copilot 是什麼。第 3、4 格放在第 3–5 頁，講席次成長和對手。第 5 格（小人站在斷崖邊）放在第 6 頁，講完就交棒給小魚。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>第 6 格（工程師搭橋）放在第 10 頁，用來開始講解決方法。</span></div></div>
 <div class="grid sbg" id="story"></div>
 <div class="quote"><div class="k">67%</div><div>台灣微軟《2026 工作趨勢指數》：影響 AI 導入成效的因素中，組織文化、主管支持與人才管理占 67%，是個人使用意願的兩倍以上。<br><b>這份報告要回答：工具已經夠好了，那卡住的最後一哩是什麼？誰來補？</b></div></div>
 </section>
 
 <section id="mindmap"><div class="sh"><span class="num">05</span><h2>ABS 產品線心智圖</h2></div>
-<p class="lead">讀圖重點標在圖下方的編號。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 1-2 只講上三層定位（p2）<i></i><a class="tag pA" href="#pA">小魚</a> 2-1 細講 agents 層、2-4 回指交付層（p7、p10）</div>
+<p class="lead">讀圖重點標在圖下方的編號。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>第 2 頁用它介紹 Copilot，只講最上面三層，不用講技術細節。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>第 7 頁講客戶情境時，用它說明 agents 怎麼運作；第 10 頁再指著最上面的「交付層」說這就是解方。</span></div></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--blue)"></i><i style="background:var(--blue)"></i></span>ABS_PRODUCT_MAP<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="svgwrap"><svg id="mind" viewBox="0 0 1000 540" role="img" aria-label="AI Business Solutions 產品線心智圖"></svg></div>
 <div class="notes"><span><b>1</b>Copilot 是 UI，agents 是做事的人，Graph／Work IQ 是公司知識，缺一層就「不準」</span><span><b>2</b>平台走多模型（OpenAI、Anthropic 等）</span><span><b>3</b>產品已齊，缺的是把它接進流程的人</span></div>
 </div></div></section>
 
 <section id="logic"><div class="sh"><span class="num">06</span><h2>報告邏輯樹：一個問題、三個子問題</h2></div>
-<p class="lead">整場報告就是這棵樹由左往右講，兩人都要熟。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> Q1 需求在嗎？→ Part 1<i></i><a class="tag pA" href="#pA">小魚</a> Q2 卡在哪？Q3 怎麼補？→ Part 2</div>
+<p class="lead">整場報告就是這棵樹由左往右講，兩人都要熟。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>負責樹的上半部「需求在嗎？」，也就是 Part 1 整段要回答的問題。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>負責樹的下半部「卡在哪？怎麼補？」，也就是 Part 2 要回答的問題。兩個人都要知道整棵樹，回答 QA 才不會卡。</span></div></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--green)"></i><i style="background:var(--green)"></i><i style="background:var(--green)"></i></span>LOGIC_TREE<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="svgwrap"><svg id="tree" viewBox="0 0 1000 430" role="img" aria-label="報告邏輯樹"></svg></div></div></div>
 </section>
 
 <section id="tmmap"><div class="sh"><span class="num">07</span><h2>科技管理地圖：主理論在上，概念掛在下面</h2></div>
-<p class="lead">每個課堂概念都要導到一個建議；導不到的就不放，10 分鐘放不下。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pA" href="#pA">小魚</a> 主用：2-2、2-3（p8–p9），前線圖在 p8；S 曲線在 R3 一句帶過<i></i><a class="tag pB" href="#pB">Doris</a> 平台策略 → 1-3 競爭與定價（p4–p5）、擴散鴻溝 → 1-4 試點落差（p6）</div>
+<p class="lead">每個課堂概念都要導到一個建議；導不到的就不放，10 分鐘放不下。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>主要是小魚用：第 8 頁講瓶頸（下面那張長條圖就是那頁的圖），第 9 頁講微軟的優勢。</span></div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>第 4–5 頁講競爭和價格時，可以帶一句「平台策略」；第 6 頁講企業卡在試點時，可以帶一句「擴散鴻溝」。</span></div></div>
 <div class="theory"><span class="pill">MAIN THEORY · TECHNOLOGICAL SYSTEMS (HUGHES)</span><h3 style="margin:8px 0 2px;font-size:19px">技術系統的速度，由最慢的那一塊決定</h3><p class="mute sm" style="margin:0">模型、平台、agents 都在往前跑；落後的「反向突出點」是組織採用。其他概念掛在底下，當每段的分析工具。</p></div>
 <div class="cols" id="cols"></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--red)"></i><i style="background:var(--red)"></i><i style="background:var(--red)"></i></span>REVERSE_SALIENT<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
@@ -227,25 +227,25 @@ footer .end{font:14px var(--px);color:var(--blue-d);margin-bottom:10px}
 </section>
 
 <section id="strategy"><div class="sh"><span class="num">08</span><h2>策略建議與 T-Plan 三年藍圖</h2></div>
-<p class="lead">建議與藍圖是組內提案。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pA" href="#pA">小魚</a> 2-4、2-5（p10–p13）<i></i><a class="tag pB" href="#pB">Doris</a> 提供 R3 定價與 KPI 數據</div>
+<p class="lead">建議與藍圖是組內提案。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>第 10–13 頁講三個解法和三年藍圖。</span></div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>幫小魚準備第 12 頁需要的價格和數字。</span></div></div>
 <div class="grid g3" id="recs"></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i><i style="background:var(--yellow)"></i></span>T-PLAN_ROADMAP<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="road" id="road"></div></div></div>
 </section>
 
-<section id="audience"><div class="sh"><span class="num">09</span><h2>聽眾也打分 ＋ QA 預備</h2></div><p class="lead">開場與結尾的互動設計，加上預先準備的 QA。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 開場舉手、競品／定價／數字 QA<i></i><a class="tag pA" href="#pA">小魚</a> 客戶情境、一句話結論、技術與 FDE QA</div>
+<section id="audience"><div class="sh"><span class="num">09</span><h2>聽眾也打分 ＋ QA 預備</h2></div><p class="lead">開場與結尾的互動設計，加上預先準備的 QA。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>開場的舉手調查；QA 被問到競爭、價格或數字時由 Doris 回答。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>第 7 頁的客戶故事、最後的一句話結論；QA 被問到技術或 FDE 時由小魚回答。</span></div></div>
 <div class="grid g4" id="aud"></div>
 <div class="card" style="margin-top:14px;padding:6px 10px"><table class="stack"><thead><tr><th>可能的問題</th><th>答題方向</th><th>誰</th></tr></thead><tbody id="qa"></tbody></table></div>
 <div class="card warn" style="margin-top:14px"><div class="row2"><div class="ic r" data-i="shield"></div><div><h3>資料紅線</h3><p class="sm" style="margin:0">只用公開資料：財報與法說、官方部落格、新聞。非公開的客戶名稱、pipeline、內部數字、未公開 roadmap 一律不放；個人經驗寫成「實務上觀察到…」，不附數字。</p></div></div></div>
 </section>
 
 <section id="schedule"><div class="sh"><span class="num">10</span><h2>組內時程</h2></div>
-<p class="lead">12/18 上台，簡報提前兩天在 12/16 繳交。粉色是組內進度，紫色是課程死線。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 12/11 完成 Part 1<i></i><a class="tag pA" href="#pA">小魚</a> 12/11 完成 Part 2，12/13 統整</div>
+<p class="lead">12/18 上台，簡報提前兩天在 12/16 繳交。粉色是組內進度，紫色是課程死線。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>12/11 前做完自己的第 1–6 頁。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>12/11 前做完自己的第 7–13 頁，12/13 前把兩人的頁面合成一份。</span></div></div>
 <div class="tl" id="tl"></div>
 </section>
 
 <section id="library"><div class="sh"><span class="num">11</span><h2>參考資料庫</h2></div>
-<p class="lead">依投影片頁碼整理，每則附一句重點。標「廠商委託」的是微軟或 Google 自己出錢做的研究，引用時要說明，避免被問倒。</p><div class="use"><span class="ul">WHO USES IT</span><a class="tag pB" href="#pB">Doris</a> 上方按「Doris 用」篩選<i></i><a class="tag pA" href="#pA">小魚</a> 按「小魚用」篩選</div>
+<p class="lead">依投影片頁碼整理，每則附一句重點。標「廠商委託」的是微軟或 Google 自己出錢做的研究，引用時要說明，避免被問倒。</p><div class="use"><div class="uh">誰會用到這個？</div><div class="ur"><a class="tag pB" href="#pB">Doris</a><span>按下面的「Doris 用」，只看自己那段要用的資料。</span></div><div class="ur"><a class="tag pA" href="#pA">小魚</a><span>按「小魚用」，只看自己那段要用的資料。</span></div></div>
 <div class="win"><div class="tb"><span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--red)"></i><i style="background:var(--green)"></i></span>KEY_NUMBERS<span class="ctl">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span></div>
 <div class="bd"><div class="grid g4" id="nums"></div></div></div>
 <div class="filters" id="filt"><button data-f="all" aria-pressed="true">全部</button><button data-f="B">Doris 用</button><button data-f="A">小魚用</button></div>
